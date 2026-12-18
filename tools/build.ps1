@@ -1,8 +1,13 @@
 # Run only in a clean disposable Windows build environment.
+param([switch]$UnsignedPreview)
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
 Set-Location -LiteralPath (Split-Path -Parent $PSScriptRoot)
-if ($env:FOUNDATION_CERT_SHA256 -cnotmatch '^[A-F0-9]{64}$') { throw 'Missing reviewed Foundation certificate fingerprint.' }
+if ($UnsignedPreview) {
+    if ($env:FOUNDATION_CERT_SHA256 -or $env:SIGNPATH_API_TOKEN) { throw 'Keep signing credentials out of preview builds.' }
+} elseif ($env:FOUNDATION_CERT_SHA256 -cnotmatch '^[A-F0-9]{64}$') {
+    throw 'Missing reviewed Foundation certificate fingerprint.'
+}
 foreach ($item in @('node_modules', 'out', '.next', 'build', '.codexforge', 'profile', '.npmrc')) {
     if (Test-Path -LiteralPath $item) { throw 'A fresh checkout is required.' }
 }
@@ -21,7 +26,9 @@ node scripts/build-codexforge-creator-native.cjs
 if ($LASTEXITCODE) { throw 'Native compilation failed.' }
 node node_modules/next/dist/bin/next build --webpack
 if ($LASTEXITCODE) { throw 'Application build failed.' }
-python -B tools/pack.py .
+if ($UnsignedPreview) { python -B tools/pack.py . --unsigned-preview }
+else { python -B tools/pack.py . }
 if ($LASTEXITCODE) { throw 'Application packaging failed.' }
-python -B tools/installer.py
+if ($UnsignedPreview) { python -B tools/preview.py }
+else { python -B tools/installer.py }
 if ($LASTEXITCODE) { throw 'Installer packaging failed.' }

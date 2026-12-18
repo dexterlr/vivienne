@@ -4,6 +4,8 @@
 
 ## Ownership and review
 
+The [Windows test preview](https://github.com/dexterlr/vivienne/releases/tag/v2026.12.18-preview.1) uses a separate unsigned executable named VivienneSetup-Preview.exe and a separate ViviennePreview data folder. It does not use a publisher certificate. Check the release checksum, use fictional data only and leave Windows protections enabled. The preview is excluded from the proposed signing workflow. The controls below apply to future signed releases.
+
 Before activation, replace each pending membership with a public role or permission-group link that identifies its members. Use approved project accounts. No personal email belongs here. Require MFA for the repository and signing service.
 
 | Responsibility | Membership before activation |

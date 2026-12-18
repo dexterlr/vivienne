@@ -1,0 +1,20 @@
+Before you use Vivienne
+
+UNSIGNED PREVIEW for adults. Windows cannot verify the publisher.
+Use fictional examples only. Keep Windows protections on. Check the
+download against the SHA-256 on the official GitHub release page.
+
+Setup installs or updates only ViviennePreview under local application
+data. GitHub and npm can receive connection and download details.
+After you confirm, setup downloads locked software packages from npm.
+It does not install models. Optional AI uses local Ollama with cloud
+features disabled. Model and speech pack downloads are separate.
+
+There is no publisher account or support upload. Use a private Windows
+account and browser profile with sync off. Local records are not encrypted
+by Vivienne. Closing the app keeps your work. Other users of your account
+and synced backups can have access to it.
+
+To remove the preview, close it, save any work you need, remove the
+ViviennePreview folder and clear browser site data. Exports, backups,
+Node.js and Ollama are separate. Read PRIVACY.md before use.

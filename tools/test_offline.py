@@ -1,6 +1,7 @@
 """Windows source checks with fictional inputs only. No downloads or installs."""
 import hashlib
 import json
+import os
 from pathlib import Path
 import re
 import struct
@@ -9,6 +10,7 @@ import tempfile
 import unittest
 
 import installer
+import preview
 import release_privacy as policy
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -33,6 +35,17 @@ class OfflineChecks(unittest.TestCase):
                  for file in files if file.name in ("page.tsx", "route.ts")}
         self.assertEqual(found | {"/_not-found", "/_global-error"}, policy.ROUTES)
         self.assertTrue(policy.CORE <= found)
+
+    def test_local_worker_sources(self):
+        # Next resolves worker URLs during bundling. A type check alone misses them.
+        workers = set()
+        for module in (ROOT / "src").rglob("*.ts*"):
+            text = module.read_text(encoding="utf-8")
+            for name in re.findall(r"""new\s+Worker\s*\(\s*new\s+URL\s*\(\s*["']([^"']+)["']\s*,\s*import\.meta\.url""", text):
+                worker = (module.parent / name).resolve()
+                self.assertTrue(worker.is_relative_to(ROOT / "src") and worker.is_file())
+                workers.add(worker.relative_to(ROOT).as_posix())
+        self.assertIn("src/lib/codexforge/local-jobs/job.worker.ts", workers)
 
     def test_guard(self):
         policy.check_content("clean", b"task-planner-with-a-really-long-name")
@@ -74,6 +87,38 @@ assert.throws(()=>launcher.noticeHtml("short"));
         for pin in ("", "F" * 64, "fixture"):
             with self.assertRaises(ValueError):
                 installer.compile_installer(None, None, pin)
+
+    def test_preview_is_separate(self):
+        self.assertNotEqual(preview.NAME, "VivienneSetup.exe")
+        self.assertNotIn("Preview.cs", (TOOLS / "installer.py").read_text())
+        self.assertNotIn("UnsignedPreview", (ROOT / ".github/workflows/sign-windows.yml").read_text())
+        with tempfile.TemporaryDirectory() as temp:
+            folder = Path(temp)
+            for name in installer.RESOURCES:
+                (folder / name).write_bytes(b"{}")
+            with self.assertRaisesRegex(policy.PolicyError, "preview package"):
+                preview.contents(folder)
+
+    def test_preview_notice_cancel_and_wrong_channel(self):
+        with tempfile.TemporaryDirectory() as temp:
+            folder = Path(temp)
+            data = (TOOLS / "PREVIEW.txt").read_bytes()
+            (folder / "PRIVACY.txt").write_bytes(data)
+            (folder / "Setup.cjs").write_bytes((TOOLS / "Setup.cjs").read_bytes())
+            meta = dict(privacy=hashlib.sha256(data).hexdigest(), version="0.0.0", revision=policy.REVISION)
+            env = dict(SystemRoot=os.environ["SystemRoot"], LOCALAPPDATA=temp)
+            for channel, image, success in [(True, preview.NAME, True), (True, "VivienneSetup.exe", False),
+                                             (False, preview.NAME, False)]:
+                manifest = dict(meta, channel="unsigned-preview") if channel else meta
+                (folder / "release.json").write_text(json.dumps(manifest))
+                result = subprocess.run(["node", "Setup.cjs"], cwd=folder, input=b"\r\n",
+                                        env=dict(env, VIVIENNE_SETUP_IMAGE=image), capture_output=True, timeout=10)
+                self.assertEqual(result.returncode == 0, success)
+                if success:
+                    self.assertLess(result.stdout.index(b"UNSIGNED PREVIEW"), result.stdout.index(b"Type INSTALL"))
+                    self.assertIn(b"ViviennePreview", result.stdout)
+                self.assertFalse((folder / "VivienneCommunity").exists())
+                self.assertFalse((folder / "ViviennePreview").exists())
 
     def test_windows_entry(self):
         with tempfile.TemporaryDirectory() as temp:

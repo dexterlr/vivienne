@@ -6,6 +6,9 @@ from release_privacy import FIXED, REVISION, check_build, check_content, require
 here=Path(__file__).resolve().parent
 root=Path(sys.argv[1]).resolve(strict=True)
 dest=root/"out"
+require(sys.argv[2:] in ([], ["--unsigned-preview"]), "Unknown packaging mode")
+preview=sys.argv[2:]==["--unsigned-preview"]
+notice_path=here/("PREVIEW.txt" if preview else "PRIVACY.txt")
 
 def read_build(name):
     f=root/name
@@ -60,11 +63,12 @@ with gzip.GzipFile(str(archive),"wb",mtime=0,compresslevel=6) as stream,tarfile.
                     data=data.replace(d.replace('\\',back).encode(),new.encode())
         add(name,data)
     add("Local.cjs",(here/'Local.cjs').read_bytes())
-    add("build/PRIVACY.txt",(here/'PRIVACY.txt').read_bytes())
+    add("build/PRIVACY.txt",notice_path.read_bytes())
     add("THIRD_PARTY_NOTICES.txt",notice())
 for name in ("Setup.cjs","Models.ps1","PRIVACY.txt"):
-    data=(here/name).read_bytes()
+    data=(notice_path if name=="PRIVACY.txt" else here/name).read_bytes()
     check_content(name,data,keys)
     (dest/name).write_bytes(data)
 manifest={'version':version,'revision':REVISION,'archive':digest(archive),'models':digest(dest/'Models.ps1'),'privacy':digest(dest/'PRIVACY.txt')}
+if preview: manifest["channel"]="unsigned-preview"
 (dest/'release.json').write_text(json.dumps(manifest,indent=2),encoding='utf-8')

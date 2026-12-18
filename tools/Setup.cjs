@@ -132,7 +132,11 @@ async function main() {
   console.log(fs.readFileSync(notice,"utf8").trim()+"\n");
   if (process.platform!=="win32" || process.arch!=="x64" || +process.versions.node.split(".")[0]<24)
     fail("Use Windows x64 and Node.js 24 or later with npm.");
-  const root=path.join(process.env.LOCALAPPDATA,"VivienneCommunity");
+  const preview=manifest.channel==="unsigned-preview";
+  if (preview !== (path.basename(process.env.VIVIENNE_SETUP_IMAGE || "")==="VivienneSetup-Preview.exe"))
+    fail("Use the original unsigned preview installer.");
+  if (manifest.channel!==undefined && !preview) fail("Unsupported release channel.");
+  const root=path.join(process.env.LOCALAPPDATA,preview?"ViviennePreview":"VivienneCommunity");
   if (!/^[a-z]:\\/i.test(root)) fail("A local Windows profile is required.");
   console.log("Setup downloads dependencies from npm. Optional AI downloads use Ollama.");
   console.log("No publisher sign-in, usage tracking or support uploads. See the project privacy guide.");
@@ -142,6 +146,17 @@ async function main() {
   input.close();
   if (answer!=="INSTALL") return;
   await checkPort();
+  if (preview && fs.existsSync(root)) {
+    regular(root);
+    const owner=path.join(root,".vivienne-preview");
+    if (!fs.existsSync(owner) || !fs.lstatSync(owner).isFile() ||
+        fs.readFileSync(owner,"utf8")!=="Vivienne unsigned preview v1\n")
+      fail("Unrecognised preview folder. No changes made.");
+  } else if (preview) {
+    fs.mkdirSync(root);
+    regular(root);
+    fs.writeFileSync(path.join(root,".vivienne-preview"),"Vivienne unsigned preview v1\n",{flag:"wx"});
+  }
   if (!fs.existsSync(root)) fs.mkdirSync(root);
   regular(root);
   const lock=path.join(root,"install.lock");
@@ -155,6 +170,8 @@ async function main() {
     console.log("Installed. To start Vivienne, double-click",launcher);
     if (previous) console.log("Previous program files retained in",previous);
   } finally {fs.unlinkSync(lock);}
+  // Preview users arrange optional models separately. Never inspect their existing model store at install.
+  if (preview) return;
   const shell=path.join(process.env.SystemRoot,"System32","WindowsPowerShell","v1.0","powershell.exe");
   const result=spawnSync(shell,["-NoProfile","-File",path.join(__dirname,"Models.ps1"),"-Mode","Choose"],{stdio:"inherit"});
   if (result.status!==0) console.log("App installed. Model setup was skipped or did not finish. See the project privacy guide.");
