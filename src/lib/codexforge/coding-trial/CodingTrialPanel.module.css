@@ -1,0 +1,21 @@
+.panel { margin: 0 auto; padding: clamp(12px, 3vw, 32px); max-width: 940px; width: 100%; min-width: 0; color: var(--shell-ink); line-height: 1.6; }
+.panel header { margin: .875rem 0 1rem; }
+.panel header p, .panel h3 { margin: 0; color: var(--shell-muted); font-size: var(--shell-text-size); }
+.panel h1 { margin: .25rem 0; font-size: var(--shell-title-size); line-height: 1.12; letter-spacing: -.035em; }
+.panel h2 { font-size: 1.25rem; margin: 0 0 .75rem; }
+.panel section { margin: 1rem 0; padding: clamp(12px, 2.3vw, 22px); border: 1px solid var(--shell-edge); background: var(--shell-surface); border-radius: var(--shell-radius); }
+.panel a, .panel summary { color: var(--shell-accent); }
+.panel a { display: inline-flex; align-items: center; min-height: var(--shell-target-size); }
+.panel summary { cursor: pointer; padding-block: 8px; }
+.panel pre { margin: .3rem 0; padding: .8rem; white-space: pre-wrap; overflow-wrap: anywhere; background: var(--shell-sunken); border-radius: var(--shell-control-radius); }
+.panel code { overflow-wrap: anywhere; }
+.diff { display: grid; gap: .75rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.diff > div:last-child pre { border-inline-start: 3px solid var(--shell-accent); }
+.panel details { margin-top: .375rem; }
+.panel button { background: var(--shell-accent); color: var(--shell-accent-ink); border: 0; padding: .55rem .85rem; min-height: var(--shell-target-size); border-radius: var(--shell-control-radius); font: inherit; font-weight: 700; margin-inline-end: 1rem; cursor: pointer; }
+.panel button:disabled { opacity: .6; cursor: default; }
+.notice, .panel [role="alert"] { color: var(--shell-warning); }
+
+@media (max-width: 720px) {
+  .diff { grid-template-columns: minmax(0, 1fr); }
+}

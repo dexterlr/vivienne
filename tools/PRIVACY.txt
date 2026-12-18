@@ -1,0 +1,15 @@
+Before you use Vivienne
+
+This adult template keeps chats, files and AI memory on your PC. No
+publisher account or support upload is provided. Use a private Windows
+account and browser profile. Protect exports and turn off browser sync.
+
+GitHub and npm can receive connection and download details. Confirming
+setup creates or updates VivienneCommunity in local application data
+and fetches dependencies. Optional Ollama downloads reveal model requests.
+Local AI requires cloud features disabled. A browser speech pack can
+require a separate download.
+
+Closing Vivienne keeps your data. To remove it, close the program, check
+your backups, remove the VivienneCommunity folder and clear browser site
+data. Exports, backups and Ollama models are separate. See PRIVACY.md.

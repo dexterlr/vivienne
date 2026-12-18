@@ -1,0 +1,142 @@
+.route {
+  min-block-size: 100dvh;
+  background: var(--background);
+  color: var(--foreground);
+  scrollbar-color: var(--shell-control-edge) var(--background);
+}
+
+.route .workspace {
+  gap: clamp(12px, 1.45vw, 19px);
+}
+
+.header {
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(0, 1fr) fit-content(48%);
+  gap: 8px 16px;
+  min-width: 0;
+}
+
+.title {
+  margin: 0;
+  color: var(--shell-ink);
+  font: 720 clamp(1.55rem, 3.6vw, 2.65rem) / 1.04 var(--font-display, system-ui, sans-serif);
+  letter-spacing: -0.045em;
+  overflow-wrap: normal;
+}
+
+.details {
+  min-width: 0;
+}
+
+.details[open] {
+  grid-column: 1 / -1;
+}
+
+.detailsSummary {
+  min-height: var(--shell-target-size, 44px);
+  width: fit-content;
+  max-width: 100%;
+  margin-inline-start: auto;
+  padding: 10px 13px;
+  border: 1px solid var(--shell-control-edge);
+  border-radius: var(--shell-control-radius);
+  background: var(--shell-surface);
+  color: var(--shell-ink);
+  cursor: pointer;
+  font-size: var(--shell-meta-size);
+  font-weight: 650;
+  line-height: 1.4;
+  overflow-wrap: normal;
+}
+
+.detailsBody {
+  display: grid;
+  gap: 12px;
+  margin-top: 10px;
+  padding: clamp(12px, 2vw, 18px);
+  border: 1px solid var(--shell-edge);
+  border-radius: var(--shell-radius);
+  background: var(--shell-surface);
+}
+
+.detailsSummary:hover,
+.tools > details > summary:hover {
+  background: var(--shell-active);
+  color: var(--shell-accent);
+}
+
+.detailsSummary:focus-visible,
+.tools > details > summary:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+.route :global(#jarvis-chat-history-search):focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.route div:has(> :global(#jarvis-chat-history-search):focus-visible) {
+  border-color: var(--focus-ring);
+}
+
+.tools {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 10px;
+  min-width: 0;
+}
+
+.tools:has(> details[open]) {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.tools > details {
+  min-width: 0;
+  padding: 0;
+  border: 1px solid var(--shell-edge);
+  border-radius: var(--shell-radius);
+  background: var(--shell-surface);
+  scroll-margin-block-start: 12px;
+}
+
+.tools > details > summary {
+  min-height: var(--shell-target-size, 44px);
+  padding: 11px 14px;
+  border-radius: inherit;
+  color: var(--shell-ink);
+  cursor: pointer;
+  font-size: var(--shell-meta-size);
+  font-weight: 650;
+  line-height: 1.4;
+}
+
+.tools > details > :not(summary) {
+  margin-inline: 14px;
+}
+
+.tools > details > :last-child:not(summary) {
+  margin-block-end: 14px;
+}
+
+.projectContent {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+
+.projectContent > a {
+  justify-self: start;
+}
+
+@media (max-width: 540px) {
+  .header {
+    gap: 8px;
+  }
+
+  .tools {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

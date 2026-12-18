@@ -1,0 +1,10 @@
+.fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: 12px; }
+.fields label { display: grid; min-width: 0; gap: 6px; color: var(--shell-ink); font-weight: 700; }
+.setup { display: grid; gap: 12px; min-width: 0; color: var(--shell-muted); font-size: var(--shell-text-size); line-height: 1.55; overflow-wrap: anywhere; }
+.setup p, .orders { margin: 0; }
+.setup a { color: var(--shell-accent); text-decoration: underline; text-underline-offset: 0.15em; }
+.orders { padding: 0; list-style: none; }
+.orders li { display: grid; gap: 4px; padding-block: 12px; border-top: 1px solid var(--shell-edge); }
+.orderLine { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 16px; font-variant-numeric: tabular-nums; }
+.orderLine strong { color: var(--shell-ink); }
+.orderLine time, .orders small { color: var(--shell-muted); }

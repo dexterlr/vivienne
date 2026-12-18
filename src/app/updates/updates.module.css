@@ -1,0 +1,17 @@
+.page {
+  color: #f6f5fb;
+  width: min(100% - 2rem, 44rem);
+  margin: clamp(1rem, 6vh, 5rem) auto;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.page section { margin-top: 1rem; padding: clamp(1.15rem, 5vw, 2.5rem); border: 1px solid #383640; border-radius: 1.5rem; background: #17171b; }
+.page h1 { font-size: clamp(2rem, 6vw, 3.25rem); line-height: 1.1; letter-spacing: -.04em; margin: 1rem 0; }
+.page span, .page a { color: #c4adff; }
+.label { font-weight: 650; font-size: .92rem; }
+.page .button { display: inline-flex; padding: .85rem 1.25rem; margin: .75rem 1rem .75rem 0; background: #c1aaff; color: #130d24; font-weight: 700; text-decoration: none; border-radius: .8rem; }
+.page .button:hover { background: #dbcaff; }
+.page a:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+.page aside { border-top: 1px solid #45434d; margin-top: 1.5rem; padding-top: .6rem; color: #d0cdd8; }
+.page h2 { color: #f6f5fb; font-size: 1.2rem; }
+.page li { margin-bottom: .65rem; }

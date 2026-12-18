@@ -1,0 +1,587 @@
+.routeShell {
+  display: grid;
+  gap: 18px;
+  min-width: 0;
+  color: var(--shell-ink);
+  font-family: var(--font-sans);
+}
+
+.controlConsole {
+  display: grid;
+  gap: 18px;
+  padding: clamp(14px, 2vw, 24px);
+  border-radius: 24px;
+  border: 1px solid var(--shell-edge);
+  background: var(--shell-surface);
+}
+
+.consoleHeader,
+.consoleCopy,
+.consoleColumns,
+.consoleColumn,
+.fieldStack,
+.safeFlowCard,
+.previewStatusGrid,
+.lockedActionGrid {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+}
+
+.consoleKicker {
+  width: fit-content;
+  padding: 7px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--shell-edge);
+  background: var(--shell-surface);
+  color: var(--shell-accent);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+}
+
+.consoleTitle {
+  margin: 0;
+  color: var(--shell-ink);
+  font-size: var(--shell-title-size);
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+  font-weight: 720;
+  font-family: var(--font-display);
+}
+
+.consoleSummary,
+.consoleUrl,
+.fieldLabel,
+.previewFrameLabel,
+.safeFlowItem,
+.previewStatusRow {
+  margin: 0;
+  line-height: 1.6;
+}
+
+.consoleSummary {
+  max-width: 920px;
+  color: var(--shell-muted);
+}
+
+.consoleUrl {
+  color: var(--shell-accent);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.consoleColumns {
+  grid-template-columns: minmax(0, 1.1fr) minmax(320px, 0.95fr);
+  align-items: start;
+}
+
+.consoleColumn,
+.safeFlowCard {
+  padding: 18px;
+  border-radius: 20px;
+  border: 1px solid var(--shell-edge);
+  background: var(--shell-surface-raised);
+}
+
+.consoleColumnHeader {
+  display: grid;
+  gap: 6px;
+}
+
+.consoleColumnTitle {
+  margin: 0;
+  color: var(--shell-ink);
+  font-size: 1.35rem;
+  line-height: 1.2;
+  font-weight: 700;
+}
+
+.fieldGroup {
+  display: grid;
+  gap: 8px;
+}
+
+.fieldLabel {
+  color: var(--shell-ink);
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+
+.inputField,
+.promptField {
+  width: 100%;
+  min-width: 0;
+  padding: 14px 16px;
+  border-radius: 16px;
+  border: 1px solid var(--shell-control-edge);
+  background: var(--shell-sunken);
+  color: var(--shell-ink);
+  font: inherit;
+  line-height: 1.5;
+  resize: vertical;
+}
+
+.inputField::placeholder,
+.promptField::placeholder {
+  color: var(--shell-muted);
+}
+
+.inputField:focus,
+.promptField:focus {
+  outline: none;
+  border-color: var(--focus-ring);
+  box-shadow: 0 0 0 2px var(--focus-ring);
+}
+
+.promptField {
+  min-height: 220px;
+}
+
+.previewFrame {
+  min-height: 300px;
+  padding: 18px;
+  border-radius: 18px;
+  border: 1px dashed var(--shell-edge);
+  background: var(--shell-sunken);
+}
+
+.previewFrameInner {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  min-height: 262px;
+  border-radius: 14px;
+  border: 1px solid var(--shell-edge);
+  background: var(--shell-sunken);
+}
+
+.previewFrameLabel {
+  max-width: 260px;
+  color: var(--shell-muted);
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.previewStatusGrid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+}
+
+.previewStatusRow {
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--shell-edge);
+  background: var(--shell-surface);
+  color: var(--shell-ink);
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+.lockedActionGrid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+}
+
+.lockedButton {
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 1px solid var(--shell-control-edge);
+  background: var(--shell-surface-raised);
+  color: var(--shell-muted);
+  font: inherit;
+  font-weight: 700;
+  text-align: left;
+  cursor: not-allowed;
+  opacity: 1;
+}
+
+.safeFlowList {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding-left: 20px;
+  color: var(--shell-ink);
+}
+
+.safeFlowItem {
+  color: var(--shell-ink);
+  font-size: 0.92rem;
+}
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(300px, 0.9fr);
+  gap: 18px;
+  padding: clamp(14px, 2vw, 26px);
+  border-radius: 24px;
+  border: 1px solid var(--shell-edge);
+  background: var(--shell-surface);
+}
+
+.heroGlow {
+  display: none;
+}
+
+.heroContent,
+.heroAside {
+  position: relative;
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+}
+
+.chipRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip,
+.chipReady,
+.chipApproval,
+.chipBlocked,
+.statBadge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  padding: 7px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--shell-edge);
+  background: var(--shell-surface-raised);
+  color: var(--shell-ink);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+.chipReady {
+  border-color: var(--shell-edge);
+  color: var(--shell-success);
+  background: var(--shell-surface);
+}
+
+.chipApproval {
+  border-color: color-mix(in srgb, var(--shell-warning) 44%, var(--shell-edge));
+  color: var(--shell-warning);
+  background: color-mix(in srgb, var(--shell-warning) 8%, var(--shell-surface));
+}
+
+.chipBlocked {
+  border-color: color-mix(in srgb, var(--shell-danger) 44%, var(--shell-edge));
+  color: var(--shell-danger);
+  background: color-mix(in srgb, var(--shell-danger) 8%, var(--shell-surface));
+}
+
+.heroTitle {
+  margin: 0;
+  color: var(--shell-ink);
+  font-size: var(--shell-title-size);
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+  font-weight: 720;
+  font-family: var(--font-display);
+}
+
+.heroSummary,
+.heroDetail,
+.panelBody,
+.laneDetail,
+.railBody,
+.commandText,
+.summaryText,
+.linkSummary,
+.phaseSummary {
+  margin: 0;
+  color: var(--shell-muted);
+  line-height: 1.65;
+}
+
+.heroSummary {
+  font-size: 1rem;
+}
+
+.heroDetail {
+  font-size: 0.86rem;
+  color: var(--shell-muted);
+}
+
+.statGrid,
+.statusStrip,
+.metricGrid,
+.laneGrid,
+.guardGrid,
+.summaryGrid,
+.linkGrid,
+.milestoneGrid {
+  display: grid;
+  gap: 12px;
+}
+
+.statGrid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr));
+}
+
+.statusStrip {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+}
+
+.metricGrid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr));
+}
+
+.laneGrid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+}
+
+.guardGrid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+}
+
+.summaryGrid,
+.linkGrid,
+.milestoneGrid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+}
+
+.card,
+.panel,
+.metricCard,
+.laneCard,
+.railCard,
+.commandCard,
+.summaryCard,
+.linkCard,
+.milestoneCard {
+  min-width: 0;
+  padding: 16px;
+  border-radius: 18px;
+  border: 1px solid var(--shell-control-edge);
+  background: var(--shell-surface-raised);
+}
+
+.statusPill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 14px;
+  border-radius: 16px;
+  border: 1px solid var(--shell-edge);
+  background: var(--shell-surface-raised);
+  color: var(--shell-ink);
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.heroAside .card {
+  background: var(--shell-surface);
+}
+
+.panel {
+  display: grid;
+  gap: 14px;
+}
+
+.panelHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.panelEyebrow,
+.metricLabel,
+.laneKicker,
+.railKicker,
+.summaryEyebrow,
+.linkLabel,
+.phaseEyebrow {
+  margin: 0;
+  color: var(--shell-accent);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+}
+
+.panelTitle,
+.laneTitle,
+.railTitle,
+.commandTitle,
+.summaryTitle,
+.linkTitle,
+.phaseTitle,
+.heroAsideTitle {
+  margin: 0;
+  color: var(--shell-ink);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.panelTitle {
+  font-size: 1.25rem;
+}
+
+.heroAsideTitle {
+  font-size: 1.15rem;
+}
+
+.metricValue {
+  display: block;
+  margin-top: 6px;
+  color: var(--shell-ink);
+  font-size: 1.18rem;
+  font-weight: 700;
+}
+
+.metricDetail {
+  display: block;
+  margin-top: 6px;
+  color: var(--shell-muted);
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+.progressBar {
+  position: relative;
+  overflow: hidden;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--shell-edge);
+}
+
+.progressFill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--shell-accent);
+}
+
+.checkList,
+.railList,
+.summaryList {
+  display: grid;
+  gap: 8px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.checkItem,
+.railItem,
+.summaryItem {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  color: var(--shell-muted);
+  line-height: 1.5;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  margin-top: 7px;
+  border-radius: 999px;
+  background: var(--shell-accent);
+  flex: 0 0 auto;
+}
+
+.phaseLink,
+.linkCard {
+  color: inherit;
+  text-decoration: none;
+}
+
+.linkCard:hover,
+.summaryCard:hover,
+.milestoneCard[href]:hover,
+.laneCard:hover {
+  border-color: var(--shell-active-edge);
+  background: var(--shell-active);
+  transform: translateY(-2px);
+}
+
+.summaryCard,
+.linkCard,
+.milestoneCard,
+.laneCard {
+  display: grid;
+  gap: 8px;
+  transition:
+    transform 180ms ease,
+    border-color 180ms ease,
+    background 180ms ease;
+}
+
+.railColumns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 12px;
+}
+
+.detailsBlock {
+  display: grid;
+  gap: 14px;
+}
+
+.details {
+  border-radius: 18px;
+  border: 1px solid var(--shell-edge);
+  background: var(--shell-surface);
+}
+
+.details[open] {
+  background: var(--shell-active);
+}
+
+.detailsSummary {
+  cursor: pointer;
+  padding: 14px 16px;
+  color: var(--shell-muted);
+  font-weight: 700;
+}
+
+.detailsContent {
+  padding: 0 16px 16px;
+}
+
+@media (max-width: 980px) {
+  .consoleColumns,
+  .hero {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .routeShell {
+    gap: 14px;
+  }
+
+  .controlConsole,
+  .hero,
+  .panel {
+    padding: 18px;
+  }
+
+  .consoleColumn,
+  .safeFlowCard {
+    padding: 16px;
+  }
+
+  .heroTitle {
+    font-size: var(--shell-title-size);
+  }
+
+  .panelHeader {
+    flex-direction: column;
+  }
+
+  .consoleTitle {
+    font-size: var(--shell-title-size);
+  }
+
+  .previewStatusGrid,
+  .lockedActionGrid {
+    grid-template-columns: 1fr;
+  }
+}

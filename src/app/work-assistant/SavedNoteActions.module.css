@@ -1,0 +1,190 @@
+.panel {
+  display: grid;
+  gap: 20px;
+  margin-bottom: 16px;
+  padding: clamp(18px, 2.5vw, 28px);
+  border: 1px solid var(--wa-line);
+  border-radius: var(--shell-radius);
+  background: var(--wa-surface);
+  box-shadow: 0 5px 18px #00000018;
+}
+
+.panel h2,
+.panel h3,
+.panel p { margin: 0; }
+
+.heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.heading h2 {
+  margin-top: 4px;
+  font: 680 var(--shell-section-size) / 1.2 var(--font-display);
+  letter-spacing: -.025em;
+}
+
+.heading > p {
+  max-width: 48ch;
+  color: var(--wa-muted);
+  font-size: var(--shell-text-size);
+  line-height: 1.55;
+}
+
+.eyebrow {
+  color: var(--wa-accent);
+  font-size: var(--shell-meta-size);
+  font-weight: 750;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(290px, .92fr);
+  gap: var(--shell-gap);
+  align-items: start;
+}
+
+.subheading,
+.formHeading h3,
+.emptyEditor h3,
+.savedActions h3 {
+  font: 680 1rem / 1.3 var(--font-display);
+  letter-spacing: -.015em;
+}
+
+.sentences {
+  display: grid;
+  gap: 8px;
+  margin-top: 10px;
+  max-height: 24rem;
+  overflow-y: auto;
+  padding: 2px 4px 2px 2px;
+}
+
+.sentence {
+  display: grid;
+  gap: 6px;
+  width: 100%;
+  min-height: var(--shell-target-size);
+  padding: 12px 14px;
+  border: 1px solid var(--wa-control-line);
+  border-radius: var(--shell-control-radius);
+  background: var(--wa-input);
+  color: var(--wa-ink);
+  text-align: left;
+  cursor: pointer;
+  scroll-margin-top: 16px;
+}
+
+.sentence:hover { background: var(--wa-surface-high); }
+.sentences .sentence:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: -4px; }
+.sentence[aria-pressed="true"] {
+  border-color: var(--wa-accent);
+  box-shadow: inset 0 0 0 1px var(--shell-active-edge);
+  background: var(--wa-tint);
+}
+.sentence span { overflow-wrap: anywhere; line-height: 1.5; }
+.sentence small { color: var(--wa-muted); font-size: var(--shell-meta-size); }
+
+.editorColumn { min-width: 0; }
+.actionForm,
+.emptyEditor {
+  display: grid;
+  gap: 12px;
+  padding: 18px;
+  border: 1px solid var(--wa-line);
+  border-radius: var(--shell-radius);
+  background: var(--wa-surface-high);
+}
+
+.emptyEditor { min-height: 176px; align-content: center; }
+.emptyEditor p { color: var(--wa-muted); line-height: 1.55; }
+.formHeading { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.localBadge {
+  padding: 4px 8px;
+  border: 1px solid var(--shell-active-edge);
+  border-radius: 999px;
+  background: var(--wa-tint);
+  color: var(--wa-accent);
+  font-size: var(--shell-meta-size);
+  font-weight: 700;
+}
+
+.actionForm label { display: grid; gap: 6px; font-size: var(--shell-text-size); font-weight: 650; }
+.actionForm label small { color: var(--wa-muted); font-weight: 500; }
+.actionForm :is(textarea, input[type="text"], input[type="date"]) {
+  width: 100%;
+  min-width: 0;
+  min-height: var(--shell-target-size);
+  padding: 10px 11px;
+  border: 1px solid var(--wa-control-line);
+  border-radius: var(--shell-control-radius);
+  background: var(--wa-input);
+  color: var(--wa-ink);
+  font: inherit;
+  font-weight: 400;
+}
+.actionForm textarea { min-height: 90px; resize: vertical; line-height: 1.5; }
+.actionForm :is(textarea, input):focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.optionalFields { display: grid; grid-template-columns: minmax(0, 1fr) minmax(150px, .72fr); gap: 10px; }
+.completeToggle { grid-template-columns: auto 1fr !important; align-items: center; width: fit-content; min-height: var(--shell-target-size); }
+.completeToggle input { width: 18px; height: 18px; accent-color: var(--wa-accent); }
+.formActions { display: flex; justify-content: flex-end; gap: 9px; }
+
+.primaryButton,
+.secondaryButton,
+.savedActionLinks button {
+  min-height: var(--shell-target-size);
+  padding: 8px 14px;
+  border-radius: var(--shell-control-radius);
+  font: inherit;
+  font-size: var(--shell-text-size);
+  font-weight: 700;
+  cursor: pointer;
+}
+.primaryButton { border: 0; background: var(--wa-accent); color: var(--wa-on-accent); }
+.primaryButton:hover:enabled { background: var(--wa-accent-hover); }
+.primaryButton:disabled { background: var(--wa-disabled); color: var(--wa-disabled-ink); cursor: not-allowed; }
+.secondaryButton,
+.savedActionLinks button { border: 1px solid var(--wa-control-line); background: transparent; color: var(--wa-ink); }
+.secondaryButton:hover:enabled,
+.savedActionLinks button:hover { background: var(--wa-tint); }
+.notice { min-height: 1.4em; margin-top: 8px !important; color: var(--wa-muted); font-size: var(--shell-meta-size); line-height: 1.4; }
+.error { border-inline-start: 3px solid var(--wa-error); padding-inline-start: 10px; color: var(--wa-error); line-height: 1.5; }
+
+.savedActions { padding-top: 18px; border-top: 1px solid var(--wa-line); }
+.savedActions ul { display: grid; gap: 8px; margin: 10px 0 0; padding: 0; list-style: none; }
+.savedActions li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 12px 14px;
+  border: 1px solid var(--wa-line);
+  border-radius: var(--shell-control-radius);
+  background: var(--wa-input);
+}
+.savedActions strong { display: block; overflow-wrap: anywhere; line-height: 1.45; }
+.savedActions li p { margin-top: 4px; color: var(--wa-muted); font-size: var(--shell-meta-size); line-height: 1.4; }
+.done { text-decoration: line-through; color: var(--wa-muted); }
+.savedActionLinks { display: flex; align-items: center; gap: 10px; flex: 0 0 auto; }
+.savedActionLinks a { color: var(--wa-accent); font-size: var(--shell-text-size); font-weight: 650; text-decoration: underline; text-underline-offset: 3px; }
+
+@media (max-width: 760px) {
+  .heading { display: grid; gap: 8px; }
+  .layout { grid-template-columns: minmax(0, 1fr); }
+  .sentences { max-height: none; }
+}
+
+@media (max-width: 480px) {
+  .panel { padding: 16px; }
+  .optionalFields { grid-template-columns: minmax(0, 1fr); }
+  .formActions { align-items: stretch; flex-direction: column-reverse; }
+  .savedActions li { align-items: stretch; flex-direction: column; }
+  .savedActionLinks { justify-content: space-between; }
+  .savedActionLinks button { flex: 0 0 auto; }
+}

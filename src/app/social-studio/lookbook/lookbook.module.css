@@ -1,0 +1,19 @@
+.workspace, .shelf, .shelf fieldset { display: grid; gap: .85rem; min-width: 0; align-content: start; }
+.shelf { padding: clamp(.85rem, 2vw, 1.3rem); border: 1px solid var(--shell-edge); border-radius: var(--shell-radius); background: var(--shell-sunken); color: var(--shell-ink); overflow-wrap: anywhere; }
+.shelf :is(h2, p, dl, dd, fieldset) { margin: 0; }
+.shelf h2 { font: 650 var(--shell-section-size)/1.25 var(--font-display); }
+.shelf header p, .shelf dt, .shelf small { color: var(--shell-muted); }
+.shelf header p { margin-top: .3rem; }
+.shelf fieldset { border: 0; padding: 0; }
+.shelf legend { font-weight: 650; margin-bottom: .75rem; }
+.fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: .8rem 1rem; }
+.fields:empty { display: none; }
+.shelf label, .fields > div { display: grid; align-content: start; gap: .25rem; min-width: 0; }
+.shelf dd { white-space: pre-wrap; }
+.shelf :is(input, textarea, select) { box-sizing: border-box; width: 100%; min-width: 0; min-height: var(--shell-target-size); padding: .55rem .75rem; background: var(--shell-surface); color: var(--shell-ink); border: 1px solid var(--shell-control-edge); border-radius: var(--shell-control-radius); font: inherit; }
+.shelf textarea { resize: vertical; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem; }
+.workspace button, .shelf button { width: fit-content; max-width: 100%; min-height: var(--shell-target-size); padding: .45rem .85rem; font: inherit; color: var(--shell-ink); background: var(--shell-surface-raised); border: 1px solid var(--shell-control-edge); border-radius: var(--shell-control-radius); cursor: pointer; }
+.workspace button[aria-pressed=true], .shelf button.primary { background: var(--shell-accent); color: var(--shell-accent-ink); border-color: var(--shell-accent); }
+.workspace a, .shelf a { display: inline-flex; align-items: center; min-height: var(--shell-target-size); color: var(--shell-accent); text-underline-offset: .2em; justify-self: start; }
+.workspace :focus-visible, .shelf :focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }

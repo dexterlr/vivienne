@@ -1,0 +1,99 @@
+.panel {
+  display: grid;
+  align-content: start;
+  gap: 1rem;
+  min-width: 0;
+  padding: clamp(1rem, 2vw, 1.5rem);
+  border: 1px solid var(--shell-edge);
+  border-radius: var(--shell-radius);
+  color: var(--shell-ink);
+  background: var(--shell-surface);
+  overflow-wrap: anywhere;
+  color-scheme: dark;
+}
+
+.panel :is(h2, h3, h4, p, dl, dd) { margin: 0; }
+.header { display: grid; gap: .35rem; }
+.header h2 { font-size: var(--shell-section-size); line-height: 1.2; letter-spacing: -.025em; }
+.header p, .help, .tags dd, .plan dd { color: var(--shell-muted); line-height: 1.5; }
+.header p { max-width: 65ch; }
+.field { display: grid; min-width: 0; gap: .4rem; color: var(--shell-ink); font-weight: 650; }
+.field :is(input, select, textarea) {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: var(--shell-target-size);
+  padding: .6rem .75rem;
+  border: 1px solid var(--shell-control-edge);
+  border-radius: var(--shell-control-radius);
+  color: var(--shell-ink);
+  background: var(--shell-sunken);
+  font: inherit;
+  font-weight: 400;
+  line-height: 1.45;
+}
+.field textarea { resize: vertical; }
+.field :is(input, textarea)::placeholder { color: var(--shell-muted); opacity: 1; }
+.columns, .metrics { display: grid; gap: .8rem 1rem; }
+.columns { grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); }
+.metrics { grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr)); }
+.modes { min-width: 0; margin: 0; padding: 0; border: 0; }
+.modes legend { margin: 0 0 .4rem; padding: 0; font-weight: 650; }
+.choices { display: flex; flex-wrap: wrap; gap: .4rem; }
+.choices label, .checkbox {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--shell-target-size);
+  gap: .5rem;
+  color: var(--shell-ink);
+  font-weight: 600;
+  cursor: pointer;
+}
+.choices label {
+  padding: .3rem .75rem;
+  border: 1px solid var(--shell-control-edge);
+  border-radius: var(--shell-control-radius);
+  background: var(--shell-sunken);
+}
+.choices label:has(input:checked) { border-color: var(--shell-accent); background: var(--shell-active); }
+.choices input, .checkbox input { flex: none; margin: 0; width: 1.05rem; height: 1.05rem; accent-color: var(--shell-accent); }
+.modes .help { margin-top: .5rem; }
+.help, .tags, .plan, .source { font-size: var(--shell-meta-size); }
+.source { padding-inline: .75rem; border-inline-start: 2px solid var(--shell-active-edge); }
+.source summary { min-height: var(--shell-target-size); padding-block: .65rem; cursor: pointer; font-weight: 650; }
+.source p { padding-block: 0 .65rem; white-space: pre-wrap; color: var(--shell-muted); }
+.measurements { display: grid; gap: .45rem; min-width: 0; border-block-start: 1px solid var(--shell-edge); padding-top: .4rem; }
+.checkbox { width: fit-content; }
+.actions { display: flex; align-items: center; flex-wrap: wrap; gap: .55rem 1rem; }
+.primary {
+  min-height: var(--shell-target-size);
+  padding: .6rem 1rem;
+  border: 1px solid var(--shell-accent);
+  border-radius: var(--shell-control-radius);
+  color: var(--shell-accent-ink);
+  background: var(--shell-accent);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.primary:hover:enabled { background: var(--shell-accent-hover); }
+.primary:disabled { color: var(--shell-muted); border-color: var(--shell-edge); background: var(--shell-surface-raised); opacity: 1; cursor: not-allowed; }
+.panel :is(input, textarea, select, button, summary):focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; }
+.result {
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+  border-block-start: 1px solid var(--shell-control-edge);
+  padding-top: 1rem;
+}
+.result h3 { font-size: 1.1rem; }
+.result h4 { font-size: var(--shell-text-size); }
+.tags, .plan { display: grid; gap: .55rem; padding-top: .5rem; }
+.tags > div, .plan > div { display: grid; grid-template-columns: minmax(6rem, .6fr) minmax(0, 2fr); gap: .25rem .8rem; }
+.tags dt, .plan dt { color: var(--shell-ink); font-weight: 650; }
+.error { border-inline-start: 3px solid var(--shell-danger); padding: .4rem .75rem; color: var(--shell-danger); }
+@media (max-width: 520px) {
+  .tags > div, .plan > div { grid-template-columns: minmax(0, 1fr); }
+  .choices label { flex: 1 1 auto; justify-content: center; }
+  .primary { width: 100%; }
+}

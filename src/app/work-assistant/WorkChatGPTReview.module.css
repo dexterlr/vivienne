@@ -1,0 +1,29 @@
+.review {
+  min-width: 0;
+  border: 1px solid var(--shell-edge);
+  border-radius: var(--shell-radius);
+  background: var(--shell-surface);
+}
+
+.toggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: var(--shell-target-size);
+  padding: .7rem 1rem;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  color: var(--shell-ink);
+  font: inherit;
+  font-weight: 650;
+  text-align: left;
+  cursor: pointer;
+}
+
+.toggle:hover { background: var(--shell-surface-raised); }
+.toggle span { color: var(--shell-accent); }
+.content { display: grid; gap: var(--shell-gap); padding: 0 clamp(12px, 2vw, 20px) 16px; }
+.content > p { margin: 0; color: var(--shell-muted); }

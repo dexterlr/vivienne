@@ -1,0 +1,85 @@
+.panel {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+  padding: clamp(16px, 2.5vw, 24px);
+  border: 1px solid var(--shell-edge);
+  border-radius: var(--shell-radius);
+  background: var(--shell-surface);
+  scroll-margin-block-start: 1rem;
+}
+
+.panel h2 {
+  margin: 0;
+  font-size: var(--shell-section-size);
+  line-height: 1.2;
+}
+
+.panel p,
+.panel ol {
+  margin: 0;
+  color: var(--shell-muted);
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.panel ol { padding-inline-start: 1.4rem; }
+.panel li + li { margin-block-start: 4px; }
+.panel strong { color: var(--shell-ink); }
+
+.folder {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  font-weight: 650;
+}
+
+.folder textarea {
+  width: 100%;
+  min-height: calc(2.9rem + 22px);
+  padding: 10px 12px;
+  resize: vertical;
+  field-sizing: content;
+  border: 1px solid var(--shell-control-edge);
+  border-radius: var(--shell-control-radius);
+  background: var(--shell-surface-raised);
+  color: var(--shell-ink);
+  font: 1rem/1.45 var(--font-mono);
+  overflow-wrap: anywhere;
+}
+
+@supports not (field-sizing: content) {
+  @media (max-width: 600px) {
+    .folder textarea { min-height: calc(5.8rem + 22px); }
+  }
+}
+
+.copyActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  color: var(--shell-muted);
+  font-size: var(--shell-text-size);
+}
+
+.copyActions button,
+.link {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  min-height: var(--shell-target-size);
+  color: var(--shell-accent);
+  font-weight: 650;
+}
+
+.copyActions button {
+  padding: 8px 12px;
+  border: 1px solid var(--shell-control-edge);
+  border-radius: var(--shell-control-radius);
+  background: var(--shell-surface-raised);
+  cursor: pointer;
+}
+
+.copyActions button:hover { background: var(--shell-active); }
+.link { text-decoration: underline; text-underline-offset: 3px; }

@@ -1,0 +1,56 @@
+.panel {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+  padding: clamp(16px, 2vw, 26px);
+  border: 1px solid var(--shell-edge);
+  border-radius: var(--shell-radius);
+  background: var(--shell-surface);
+}
+
+.panel h1 {
+  margin: 0;
+  font-size: var(--shell-title-size);
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+}
+
+.panel p {
+  margin: 0;
+  max-width: 68ch;
+  color: var(--shell-muted);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.primaryAction,
+.secondaryAction {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--shell-target-size);
+  padding: 8px 16px;
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.primaryAction {
+  border: 1px solid var(--shell-accent);
+  border-radius: 999px;
+  background: var(--shell-accent);
+  color: var(--shell-accent-ink);
+}
+
+.secondaryAction {
+  border: 1px solid var(--shell-control-edge);
+  border-radius: var(--shell-control-radius);
+  background: var(--shell-surface-raised);
+  color: var(--shell-ink);
+}
+
+.primaryAction:hover { background: var(--shell-accent-hover); }
+.secondaryAction:hover { border-color: var(--shell-active-edge); }

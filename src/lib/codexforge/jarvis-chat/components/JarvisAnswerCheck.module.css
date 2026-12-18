@@ -1,0 +1,20 @@
+.report {
+  flex: 1 1 100%;
+  min-width: 0;
+  padding: 12px 14px;
+  border: 1px solid var(--shell-control-edge);
+  border-radius: 10px;
+  background: var(--shell-sunken);
+  color: var(--shell-ink);
+  overflow-wrap: anywhere;
+}
+.report h4 { margin: 0 0 6px; }
+.report ul { margin: 10px 0; padding: 0; list-style: none; }
+.report li { padding: 8px 0; border-top: 1px solid var(--shell-edge); }
+.report .claim { font-weight: 600; }
+.source { margin: 6px 0; padding-inline-start: 10px; border-inline-start: 2px solid var(--shell-control-edge); }
+.source a { color: var(--shell-ink); text-decoration: underline; }
+.sourceRole { display: block; font-weight: 600; }
+.source q { display: block; white-space: pre-wrap; }
+.report summary { padding-block: 6px; cursor: pointer; }
+.report nav { display: flex; flex-wrap: wrap; gap: 6px 12px; margin-top: 6px; }

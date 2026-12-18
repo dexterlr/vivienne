@@ -1,0 +1,203 @@
+.panel {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+  padding: clamp(14px, 2.3vw, 24px);
+  border: 1px solid var(--shell-edge);
+  border-radius: var(--shell-radius);
+  background: var(--shell-surface);
+  scroll-margin-block-start: 1rem;
+}
+
+.panel h2,
+.panel h3 {
+  margin: 0;
+  color: var(--shell-ink);
+  overflow-wrap: anywhere;
+}
+
+.panel h2 {
+  font-size: var(--shell-section-size);
+  line-height: 1.2;
+  letter-spacing: -.02em;
+}
+
+.groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 12px;
+}
+
+.group {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid var(--shell-edge);
+  border-radius: var(--shell-control-radius);
+  background: var(--shell-surface-raised);
+}
+
+.panel h3 {
+  font-size: 1.0625rem;
+  line-height: 1.35;
+}
+
+.list {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 8px;
+  min-height: var(--shell-target-size);
+  padding: 7px 8px;
+  border-radius: var(--shell-control-radius);
+  color: var(--shell-ink);
+  font-size: var(--shell-text-size);
+  line-height: 1.4;
+  text-decoration: none;
+}
+
+.item:hover,
+.item:focus-visible {
+  background: var(--shell-active);
+}
+
+.itemCopy {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.itemCopy strong {
+  font-weight: 650;
+}
+
+.detail,
+.empty {
+  color: var(--shell-muted);
+}
+
+.detail {
+  font-size: var(--shell-meta-size);
+}
+
+.status { font-weight: 650; }
+.status[data-tone="action"] { color: var(--shell-warning); }
+.status[data-tone="success"] { color: var(--shell-success); }
+.status[data-tone="danger"] { color: var(--shell-danger); }
+
+.empty {
+  margin: 0;
+  font-size: var(--shell-text-size);
+  line-height: 1.5;
+}
+
+.attention {
+  background: var(--shell-surface);
+  border-color: var(--shell-edge);
+  gap: 8px;
+}
+
+.attentionList {
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 0;
+}
+
+.history > summary {
+  min-height: var(--shell-target-size);
+  padding-block: 12px;
+  font-size: var(--shell-text-size);
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.attentionItem {
+  --attention-tone: var(--shell-warning);
+  display: grid;
+  grid-template-rows: 1fr auto;
+  gap: 10px;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid var(--shell-edge);
+  border-inline-start: 3px solid var(--attention-tone);
+  border-radius: var(--shell-control-radius);
+  background: var(--shell-surface-raised);
+}
+
+.attentionItem[data-tone="danger"] { --attention-tone: var(--shell-danger); }
+.attentionItem[data-tone="danger"] .attentionStatus { text-decoration: underline; text-underline-offset: 3px; }
+
+.attentionCopy {
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.attentionCopy p { margin: 0; }
+
+.attentionStatus {
+  color: var(--attention-tone);
+  font-size: var(--shell-meta-size);
+  font-weight: 700;
+}
+
+.attentionAction {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: var(--shell-target-size);
+  padding: 6px 10px;
+  border: 1px solid var(--shell-control-edge);
+  border-radius: var(--shell-control-radius);
+  color: var(--shell-accent);
+  font-size: var(--shell-text-size);
+  font-weight: 650;
+  line-height: 1.35;
+  text-decoration: none;
+}
+
+.attentionAction:hover,
+.attentionAction:focus-visible {
+  background: var(--shell-active);
+  border-color: var(--shell-active-edge);
+}
+
+.attentionError {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+}
+
+.arrow,
+.reload {
+  color: var(--shell-accent);
+}
+
+.reload {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--shell-target-size);
+  padding-inline: 12px;
+  border: 1px solid var(--shell-control-edge);
+  border-radius: var(--shell-control-radius);
+  background: var(--shell-surface-raised);
+  cursor: pointer;
+  font: inherit;
+  font-weight: 650;
+}

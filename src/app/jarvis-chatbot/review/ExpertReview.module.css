@@ -1,0 +1,253 @@
+.workspace {
+  display: grid;
+  gap: var(--shell-gap);
+  width: 100%;
+  min-width: 0;
+}
+
+.hero,
+.card {
+  min-width: 0;
+  display: grid;
+  gap: 12px;
+  padding: clamp(14px, 2vw, 22px);
+  border: 1px solid var(--shell-edge);
+  border-radius: var(--shell-radius);
+  background: var(--shell-surface);
+}
+
+.hero {
+  background: linear-gradient(145deg, var(--shell-active), var(--shell-surface) 68%);
+}
+
+.hero h1 {
+  font-size: var(--shell-title-size);
+  letter-spacing: -0.035em;
+}
+
+.hero h1,
+.card h2,
+.card p,
+.hero p {
+  margin: 0;
+}
+
+.card h2 {
+  font-size: var(--shell-section-size);
+  font-weight: 700;
+  scroll-margin-top: 18px;
+}
+
+.hero p,
+.help,
+.status {
+  color: var(--shell-muted);
+  line-height: 1.5;
+}
+
+.hero p {
+  max-width: 70ch;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: minmax(220px, 0.85fr) minmax(0, 2fr);
+  align-items: start;
+  gap: var(--shell-gap);
+}
+
+.reviewColumn {
+  display: grid;
+  min-width: 0;
+  gap: var(--shell-gap);
+}
+
+.fields,
+.field {
+  display: grid;
+  min-width: 0;
+  gap: 6px;
+}
+
+.fields {
+  gap: 14px;
+}
+
+.field label,
+.field legend {
+  color: var(--shell-ink);
+  font-weight: 700;
+}
+
+.field input,
+.field textarea,
+.field select {
+  width: 100%;
+  min-width: 0;
+  min-height: var(--shell-target-size);
+  padding: 9px 11px;
+  border: 1px solid var(--shell-control-edge);
+  border-radius: var(--shell-control-radius);
+  color: var(--shell-ink);
+  background: var(--shell-sunken);
+  font: inherit;
+  scroll-margin-top: 18px;
+}
+
+.field textarea {
+  resize: vertical;
+}
+
+.help,
+.status,
+.facts dt {
+  font-size: var(--shell-meta-size);
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.row:empty {
+  display: none;
+}
+
+.confirmation {
+  display: grid;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid var(--shell-edge);
+  border-radius: 9px;
+  background: var(--shell-surface-raised);
+  overflow-wrap: anywhere;
+}
+
+.lesson {
+  border-top: 1px solid var(--shell-edge);
+}
+
+.lesson summary {
+  min-height: var(--shell-target-size);
+  padding: 10px 0;
+  color: var(--shell-accent);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.primary,
+.secondary {
+  display: inline-flex;
+  width: fit-content;
+  max-width: 100%;
+  min-height: var(--shell-target-size);
+  padding: 9px 13px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--shell-edge);
+  border-radius: 9px;
+  color: var(--shell-ink);
+  background: var(--shell-surface-raised);
+  font-size: var(--shell-text-size);
+  font-weight: 700;
+  text-align: center;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.primary {
+  border-color: var(--shell-accent);
+  color: var(--shell-accent-ink);
+  background: var(--shell-accent);
+}
+
+.primary:hover:enabled {
+  background: var(--shell-accent-hover);
+}
+
+.secondary:hover:enabled {
+  border-color: var(--shell-active-edge);
+  background: var(--shell-active);
+}
+
+.link {
+  width: fit-content;
+  color: var(--shell-accent);
+  text-decoration: underline;
+  text-underline-offset: 0.17em;
+  overflow-wrap: anywhere;
+}
+
+.facts,
+.preview {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+}
+
+.facts {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 135px), 1fr));
+}
+
+.facts > div {
+  min-width: 0;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--shell-surface-raised);
+}
+
+.facts dt {
+  color: var(--shell-muted);
+}
+
+.facts dd,
+.preview dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.preview dt {
+  margin-bottom: 4px;
+  font-weight: 700;
+}
+
+.verbatim {
+  min-width: 0;
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--shell-edge);
+  border-radius: 9px;
+  background: var(--shell-sunken);
+  color: var(--shell-ink);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: inherit;
+}
+
+.error {
+  padding-inline-start: 10px;
+  border-inline-start: 3px solid var(--shell-danger);
+  color: var(--shell-danger);
+  font-size: var(--shell-text-size);
+  overflow-wrap: anywhere;
+}
+
+.focusTarget:focus {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 4px;
+}
+
+@media (max-width: 1080px) {
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 520px) {
+  .row > :is(button, a) {
+    width: 100%;
+  }
+}

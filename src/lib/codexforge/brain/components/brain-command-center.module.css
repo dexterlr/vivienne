@@ -1,0 +1,33 @@
+.center { display: grid; gap: 14px; min-width: 0; color: var(--shell-ink); overflow-wrap: anywhere; }
+.center > * { min-width: 0; }
+.toolbar, .toolbar div, .modes { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+.toolbar { justify-content: space-between; color: var(--shell-muted); font-size: var(--shell-text-size); }
+.toolbar button, .modes button, .selector select, .recordList button, .modes select {
+  max-width: 100%;
+  min-width: 0;
+  min-height: var(--shell-target-size);
+  border: 1px solid var(--shell-control-edge);
+  border-radius: var(--shell-control-radius);
+  background: var(--shell-surface-raised);
+  color: var(--shell-ink);
+  padding: 7px 10px;
+  font: inherit;
+  cursor: pointer;
+}
+.modes { gap: 6px; font-size: var(--shell-text-size); }
+.modes button[aria-pressed="true"], .modes select[data-active="true"] {
+  border-color: var(--shell-active-edge);
+  color: var(--shell-ink);
+  background: var(--shell-active);
+  box-shadow: inset 0 -3px var(--shell-accent);
+  font-weight: 650;
+}
+.center :is(button,select,input):focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; }
+.selector, .recordList { display: grid; gap: 6px; min-width: 0; }
+.selector select { width: 100%; }
+.panel { min-width: 0; border: 1px solid var(--shell-edge); border-radius: var(--shell-radius); padding: 16px; background: var(--shell-surface); }
+.panel h3 { margin: 0 0 14px; font-size: var(--shell-section-size); }
+.facts { margin: 0; display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); }
+.facts dt { font-size: var(--shell-meta-size); color: var(--shell-muted); }
+.facts dd { margin: 6px 0 0; font-weight: 600; }
+.recordList button { text-align: start; }

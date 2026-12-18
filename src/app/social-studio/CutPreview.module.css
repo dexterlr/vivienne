@@ -1,0 +1,30 @@
+.cut {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  padding: clamp(12px,2vw,22px);
+  background: var(--shell-sunken);
+  border: 1px solid var(--shell-edge);
+  border-radius: var(--shell-radius);
+}
+.head, .controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.head { justify-content: space-between; }
+.clock { font-variant-numeric: tabular-nums; color: var(--shell-accent); }
+.track { display: flex; gap: 3px; height: 10px; }
+.track span { border-radius: 3px; background: var(--shell-control-edge); }
+.track .current { background: var(--shell-accent); }
+.cut input[type="range"] { padding: 0; accent-color: var(--shell-accent); cursor: pointer; }
+.panel {
+  display: grid;
+  gap: 12px;
+  background: radial-gradient(ellipse at top left, #282336, #101015 80%);
+  color: #faf9ff;
+  padding: clamp(16px,2vw,28px);
+  border-radius: var(--shell-control-radius);
+}
+.cue { text-align: center; white-space: pre-wrap; min-height: 1.5em; font-weight: 650; }
+.shot { font-size: .9rem; letter-spacing: .05em; color: #d4c3ff; }

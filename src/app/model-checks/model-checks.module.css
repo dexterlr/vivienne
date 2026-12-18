@@ -1,0 +1,58 @@
+.page {
+  max-width: 1060px;
+  margin-inline: auto;
+  width: 100%;
+  color: var(--shell-ink);
+  display: grid;
+  gap: 1.3rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: 1rem;
+  line-height: 1.55;
+}
+.page :is(h1,h2,dl,p,dd,ul) { margin: 0; }
+.page h1 { font: 650 clamp(2rem,4vw,3.5rem)/1.1 var(--font-display); letter-spacing: -.04em; margin-block: .45rem .75rem; }
+.page h2 { font: 650 1.3rem/1.3 var(--font-display); }
+.kicker { color: var(--shell-accent, #bda5ff); font-weight: 650; }
+.grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit,minmax(min(100%,17rem),1fr)); }
+.card,.panel { padding: clamp(1rem, 2vw, 1.55rem); border: 1px solid var(--shell-edge); border-radius: 1rem; background: var(--shell-surface,#1c1b20); min-width: 0; }
+.page dl div,.line,.page footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .3rem .8rem; }
+.page dl div { padding-block: .25rem; }
+.muted,.page dt,.line,.score span,.noResult { color: var(--shell-muted); }
+.page dd,.score { font-variant-numeric: tabular-nums; }
+.page .score { font-weight: 650; margin-top: .9rem; font-size: 2.15rem; }
+.score span { font-size: 1rem; font-weight: 500; }
+.page .noResult { margin-top: 1.5rem; }
+.page .status { font-size: 1.55rem; line-height: 1.35; font-weight: 650; color: #cdbdff; margin: 1.2rem 0 .65rem; }
+.page .explanation { margin-bottom: 1rem; }
+.budget { display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: .8rem; padding: 1rem 1.3rem; border: 1px solid #5f527e; background: #aa89ff0e; border-radius: 1rem; }
+.budget strong { font-size: 1.15rem; }
+.page .budget a { display: inline-block; padding: .65rem 1rem; border-radius: 2rem; background: #c4afff; color: #150f21; text-decoration: none; }
+.page .budget a:hover { background: #d5c6ff; }
+.bar { display: flex; gap: 5px; margin: .2rem 0 1rem; }
+.bar span { background: var(--shell-edge); flex: 1; height: 6px; border-radius: 4px; }
+.bar span[data-pass=true] { background: #bba5ff; }
+.panel p,.card dl + p { margin-block: .7rem; }
+.page details { border-top: 1px solid var(--shell-edge); }
+.page summary,.page a { cursor: pointer; padding-block: .75rem; font-weight: 600; min-height: 44px; }
+.page a { color: #c8b7ff; text-underline-offset: .2em; }
+.page ul { padding: 0 0 1rem 1.5rem; }
+.page :is(summary,a):focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.page header a { display: inline-block; }
+.cost label { display: grid; gap: .45rem; min-width: 0; }
+.cost input { width: 100%; min-width: 0; padding: .7rem; font: inherit; border-radius: .65rem; border: 1px solid var(--shell-edge); color: inherit; background: #111115; }
+.cost input:focus-visible { outline: 2px solid #c8b7ff; }
+.preview { display:grid; grid-template-columns:minmax(0,1.55fr) minmax(0,1fr); gap:1.2rem; }
+.examples,.preview label { display:flex; align-items:center; gap:.5rem; flex-wrap:wrap; }
+.examples button { border-radius:2rem; padding:.4rem .9rem; min-height:44px; font:inherit; font-weight:550; color:inherit; background:transparent; border:1px solid var(--shell-edge); cursor:pointer; }
+.examples button:hover,.examples button[aria-pressed=true] { color:#e2d8ff; background:#aa89ff18; border-color:#b59def; }
+.examples button:disabled { color:var(--shell-muted); cursor:default; }
+.preview textarea { display:block; box-sizing:border-box; resize:vertical; width:100%; min-height:6rem; margin:.75rem 0 .25rem; padding:.7rem .9rem; background:#101013; border:1px solid var(--shell-edge); border-radius:.75rem; color:inherit; font:inherit; }
+.preview label { cursor:pointer; min-height:44px; flex-wrap:nowrap; }
+.preview input { accent-color:#c4afff; width:1.2rem; height:1.2rem; flex-shrink:0; }
+.preview :is(input,textarea,button):focus-visible { outline:2px solid #c8b7ff; outline-offset:2px; }
+.choice { border-radius:.85rem; background:#141318; padding:1.15rem; align-self:stretch; }
+.choice span,.choice small { color:var(--shell-muted); font-size:.94rem; }
+.choice strong { display:block; color:#cdbdff; font-size:1.45rem; line-height:1.25; margin-top:.35rem; }
+.choice p { margin-top:.4rem; }
+@media (max-width: 800px) { .preview { grid-template-columns:minmax(0,1fr); gap:.6rem; } }

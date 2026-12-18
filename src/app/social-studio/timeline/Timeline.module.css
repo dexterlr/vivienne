@@ -1,0 +1,73 @@
+.timeline {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+  padding: 18px;
+  color: var(--shell-ink, #f4f4f4);
+  background: var(--shell-surface, #141414);
+  border: 1px solid var(--shell-edge, #555);
+  border-radius: var(--shell-radius, 12px);
+  overflow-wrap: anywhere;
+}
+.timeline :is(h2, p) { margin: 0; }
+.timeline fieldset {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+  border: 0;
+  padding: 0;
+}
+.timeline legend { font-weight: 650; margin-bottom: 12px; }
+.timeline :is(button, input, select) {
+  font: inherit;
+  min-height: 44px;
+  border-radius: var(--shell-control-radius, 8px);
+  border: 1px solid var(--shell-control-edge, #777);
+  background: var(--shell-sunken, #090909);
+  color: var(--shell-ink, #f4f4f4);
+  padding: 8px;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+.timeline button { cursor: pointer; }
+.timeline button:disabled { opacity: .5; cursor: default; }
+.timeline button[aria-pressed=true] {
+  outline: 2px solid var(--focus-ring, #eee);
+}
+.timeline :is(button, input, select):focus-visible {
+  outline: 2px solid var(--focus-ring, #eee);
+  outline-offset: 3px;
+}
+.timeline label { display: grid; gap: 6px; min-width: 0; }
+.timeline input[type=range] { width: 100%; }
+.video {
+  width: 100%;
+  max-height: 55vh;
+  object-fit: contain;
+  background: #000;
+}
+.actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: end;
+}
+.shots {
+  list-style: none;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 0;
+  margin: 0;
+}
+.shots li { min-width:0; max-width:100%; flex-basis:min(132px,100%); }
+.shots button {display:grid; gap:4px; text-align:left; width:100%; font-size:.88rem;}
+.shots button[aria-pressed=true] {background:var(--shell-active); color:var(--shell-ink);}
+.still {height:126px; display:block; background:#09090a; border-radius:6px; overflow:hidden;}
+.still img {width:100%;height:100%;object-fit:contain;}
+.shots button span:last-child {color:var(--shell-muted);font-variant-numeric:tabular-nums;}
+.note { color: var(--shell-muted, #bbb); font-size: .9rem; }
+@media (max-width: 600px) {
+  .actions > * { width: 100%; }
+  .timeline { padding: 12px; }
+}

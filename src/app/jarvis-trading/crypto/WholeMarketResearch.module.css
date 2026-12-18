@@ -1,0 +1,83 @@
+.panel {
+  width: min(100%, 64rem);
+  margin-inline: auto;
+  padding: clamp(1rem, 4vw, 3.25rem);
+  color: var(--shell-ink);
+  overflow-wrap: anywhere;
+}
+.panel :where(h1, h2, h3, p, dl, dd, ul) { margin: 0; }
+.panel h1 { font-size: var(--shell-title-size); line-height: 1.12; }
+.panel h2 { font-size: var(--shell-section-size); line-height: 1.25; }
+.panel h3 { font-size: 1.06rem; line-height: 1.4; }
+.panel p, .panel li { line-height: 1.55; }
+.panel a, .panel summary { color: var(--shell-accent); }
+.panel a { text-underline-offset: .17em; text-decoration: underline; }
+.panel summary { cursor: pointer; padding-block: .6rem; }
+.panel :is(a, summary):hover { color: var(--shell-accent-hover); }
+.panel :focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; }
+.panel header { margin-block: 1.4rem; }
+.panel header p, .decision > p + p { margin-top: .5rem; }
+.links, .candidateHead, .sourceList ul { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 1.4rem; }
+.links a, .candidateHead a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+.overview { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: .85rem; }
+.decision, .coverage, .candidate, .empty, .valuation {
+  min-width: 0;
+  border: 1px solid var(--shell-edge);
+  border-radius: var(--shell-radius);
+  background: var(--shell-surface);
+  padding: clamp(1rem, 2.7vw, 1.6rem);
+}
+.decision { border-inline-start: 3px solid var(--shell-accent); background: var(--shell-surface-raised); }
+.account, .muted, .metrics dt, .coverage dt { color: var(--shell-muted); }
+.account { font-weight: 600; }
+.decision h2 { margin-block: .25rem .65rem; font-size: clamp(1.5rem, 4vw, 2.2rem); }
+.metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); gap: .75rem 1rem; margin-block: .9rem; }
+.metrics div { border-top: 1px solid var(--shell-edge); padding-top: .45rem; }
+.metrics dd, .coverage dd { font-weight: 600; font-variant-numeric: tabular-nums; }
+.coverage dl { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .4rem 1rem; margin-block: .85rem .35rem; }
+.coverage dd { text-align: right; }
+.coverage ul { padding-inline-start: 1.15rem; }
+.coverage h3, .clockDetail { margin-top: 1rem; }
+.coverageIssue, .clock p { margin-block: .35rem; }
+.valuation { margin-top: .85rem; }
+.valuation h2 { margin-bottom: .45rem; }
+.scoreBalances { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(11rem, 100%), 1fr)); gap: .7rem 1.2rem; padding-block: .85rem; }
+.scoreBalances div { border-top: 1px solid var(--shell-edge); padding-top: .5rem; }
+.scoreBalances dt { color: var(--shell-muted); }
+.scoreBalances dd { font-size: clamp(1.2rem, 2.5vw, 1.7rem); font-weight: 650; font-variant-numeric: tabular-nums; }
+.margin { font-weight: 600; }
+.dailyHistory { margin-top: 1rem; }
+.dailyHistory ul { padding-inline-start: 1.3rem; }
+.dailyHistory li { margin-block: .45rem; }
+.valuation + .overview { margin-top: .85rem; }
+.estimateTotal { margin-top: .6rem; font-size: clamp(1.5rem, 3vw, 2.2rem); font-weight: 650; font-variant-numeric: tabular-nums; }
+.estimateTotal span { font-size: 1rem; font-weight: 500; }
+.quotes { padding-left: 1.25rem; }
+.quotes li { margin-top: .5rem; }
+.valuation details { margin-top: .45rem; }
+.sourceList { margin-top: .9rem; }
+.sourceList ul, .candidates { padding: 0; list-style: none; }
+.sourceList ul { margin-top: .3rem; }
+.findings { margin-top: 1.75rem; }
+.findings > p { margin-top: .5rem; max-width: 60rem; }
+.candidates { display: grid; gap: .65rem; margin-top: .9rem; }
+.candidateHead { justify-content: space-between; }
+.candidate p + p { margin-top: .35rem; }
+.candidate details { margin-top: .4rem; }
+.more, .findings .empty { margin-top: .8rem; }
+.empty button, .refresh {
+  cursor: pointer;
+  margin-top: .65rem;
+  min-height: 2.75rem;
+  border: 1px solid var(--shell-control-edge);
+  border-radius: var(--shell-control-radius);
+  background: var(--shell-sunken);
+  color: var(--shell-accent);
+  padding: .5rem 1rem;
+  font: inherit;
+}
+.refresh:disabled { opacity: .7; cursor: wait; }
+@media (max-width: 42rem) {
+  .overview { grid-template-columns: minmax(0, 1fr); }
+  .links { gap: 0 1rem; }
+}

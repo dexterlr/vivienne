@@ -1,0 +1,9 @@
+.reading :is(p, label, small, summary, [role="status"], input, select, textarea),
+.reading .counter {
+  font-size: var(--shell-text-size);
+  line-height: 1.55;
+}
+
+.reading p {
+  max-inline-size: 75ch;
+}

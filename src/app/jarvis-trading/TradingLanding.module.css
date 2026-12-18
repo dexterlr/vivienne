@@ -1,0 +1,37 @@
+.landing {
+  min-width: 0;
+}
+
+.landing :global(:is(#trader-builder, #market-scan-title, #practice-title, #live-account)) {
+  scroll-margin-block-start: 1rem;
+}
+
+@media (min-width: 1200px) and (max-width: 1400px) {
+  .workspaceActions :global([data-codexforge-normal-product-hero]) {
+    padding-inline: 18px !important;
+  }
+
+  .workspaceActions :global([data-codexforge-normal-product-actions]) {
+    gap: 6px !important;
+  }
+
+  .workspaceActions :global([data-codexforge-normal-product-actions] a) {
+    padding-inline: 8px !important;
+  }
+}
+
+@media (max-width: 720px) {
+  .workspaceActions :global([data-codexforge-normal-product-actions]) {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  .workspaceActions :global([data-codexforge-normal-product-actions] a) {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    padding-inline: 10px !important;
+  }
+
+  .workspaceActions :global([data-codexforge-normal-product-actions] a:first-child) {
+    grid-column: 1 / -1;
+  }
+}

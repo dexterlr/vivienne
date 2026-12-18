@@ -1,0 +1,215 @@
+:root {
+  color-scheme: dark;
+  accent-color: var(--shell-accent);
+  --background: #151518;
+  --background-elevated: rgb(243 242 239 / 5%);
+  --background-elevated-strong: rgb(243 242 239 / 9%);
+  --foreground: #f3f2ef;
+  --foreground-muted: #bab9be;
+  --border: #39393d;
+  --border-strong: #57575e;
+  --accent: #b7a1ff;
+  --accent-strong: #e4d9ff;
+  --danger: #f6dfe5;
+  --shadow: 0 26px 80px rgb(9 9 12 / 50%);
+  --focus-ring: var(--accent);
+  --shell-surface: #1f1f22;
+  --shell-surface-raised: #262629;
+  --shell-sunken: #101012;
+  --shell-edge: var(--border);
+  --shell-control-edge: #7b7b83;
+  --shell-ink: var(--foreground);
+  --shell-muted: var(--foreground-muted);
+  --shell-accent: var(--accent);
+  --shell-accent-hover: #cbb9ff;
+  --shell-accent-ink: #211632;
+  --shell-active: #303034;
+  --shell-active-edge: #a48afb;
+  --shell-warning: #e5dac2;
+  --shell-success: #e9e8ee;
+  --shell-danger: var(--danger);
+  --shell-text-size: 1rem;
+  --shell-meta-size: 0.875rem;
+  --shell-title-size: clamp(1.55rem, 3.6vw, 2.65rem);
+  --shell-section-size: clamp(1.25rem, 1.12rem + 0.64vw, 1.625rem);
+  --shell-target-size: 44px;
+  --shell-radius: 16px;
+  --shell-control-radius: 10px;
+  --shell-gap: clamp(0.75rem, 1.1vw, 1rem);
+  --font-sans:
+    "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-display:
+    "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono:
+    ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  --font-geist-sans: var(--font-sans);
+  --font-geist-mono: var(--font-mono);
+}
+
+html {
+  color-scheme: dark;
+  scroll-behavior: smooth;
+}
+
+html,
+body {
+  min-height: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+html {
+  scrollbar-color: var(--shell-control-edge) var(--background);
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.6;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  min-width: 0;
+}
+
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+:where(input, button, textarea, select) {
+  font: inherit;
+}
+
+:where(h1, h2, h3, h4, h5, h6) {
+  font-family: var(--font-display);
+  line-height: 1.22;
+  overflow-wrap: break-word;
+}
+
+button,
+select {
+  text-transform: none;
+}
+
+button {
+  color: inherit;
+}
+
+button:disabled,
+[aria-disabled="true"] {
+  cursor: not-allowed;
+  opacity: 0.68;
+}
+
+textarea {
+  resize: vertical;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+code,
+pre,
+kbd,
+samp {
+  font-family: var(--font-mono);
+}
+
+pre,
+code {
+  overflow-wrap: anywhere;
+}
+
+::selection {
+  background: var(--shell-accent);
+  color: var(--shell-accent-ink);
+}
+
+:where(:focus-visible) {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+[data-codexforge-skip-link] {
+  position: absolute;
+  z-index: 10;
+  inset-block-start: 0.75rem;
+  inset-inline-start: 0.75rem;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--shell-target-size);
+  padding: 0.5rem 0.875rem;
+  border: 1px solid var(--shell-active-edge);
+  border-radius: var(--shell-radius);
+  background: var(--shell-surface-raised);
+  color: var(--shell-ink);
+  font-size: var(--shell-text-size);
+  font-weight: 700;
+}
+
+[data-codexforge-skip-link]:not(:focus) {
+  width: 1px;
+  height: 1px;
+  min-height: 0;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (forced-colors: active) {
+  :focus-visible {
+    outline: 2px solid Highlight !important;
+    outline-offset: 3px !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media (max-width: 520px) {
+  body {
+    overflow-wrap: anywhere;
+  }
+
+  button,
+  a,
+  summary {
+    touch-action: manipulation;
+  }
+
+  :where(input, textarea, select) {
+    font-size: 1rem;
+  }
+}

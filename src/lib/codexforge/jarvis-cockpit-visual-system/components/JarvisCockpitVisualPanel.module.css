@@ -1,0 +1,623 @@
+.routeShell {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: clamp(14px, 2vw, 24px);
+  color: var(--shell-ink);
+  background: var(--background);
+}
+
+.cockpitShell {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: clamp(14px, 2vw, 20px);
+  color: var(--shell-ink);
+  border: 1px solid var(--shell-edge);
+  border-radius: var(--shell-radius);
+  background: var(--shell-surface);
+}
+
+.heroPanel {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 18px;
+  overflow: hidden;
+  border: 1px solid var(--shell-edge);
+  border-radius: var(--shell-radius);
+  padding: clamp(14px, 2vw, 22px);
+  background: var(--shell-surface);
+}
+
+.heroGlow {
+  display: none;
+}
+
+.heroContent {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.eyebrowRow,
+.markerBand,
+.contractGrid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.phaseBadge,
+.safeBadge,
+.blockedBadge {
+  display: inline-flex;
+  width: fit-content;
+  border: 1px solid var(--shell-edge);
+  border-radius: 999px;
+  padding: 7px 10px;
+  color: var(--shell-ink);
+  background: var(--shell-surface-raised);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.safeBadge {
+  border-color: var(--shell-edge);
+  color: var(--shell-success);
+  background: var(--shell-surface-raised);
+}
+
+.blockedBadge {
+  border-color: color-mix(in srgb, var(--shell-danger) 44%, var(--shell-edge));
+  color: var(--shell-danger);
+  background: color-mix(in srgb, var(--shell-danger) 8%, var(--shell-surface));
+}
+
+.heroTitle {
+  margin: 0;
+  max-width: 940px;
+  color: var(--shell-ink);
+  font-size: var(--shell-title-size);
+  line-height: 1.1;
+  letter-spacing: 0;
+}
+
+.heroLead {
+  margin: 0;
+  max-width: 920px;
+  color: var(--shell-muted);
+  font-size: 17px;
+  line-height: 1.55;
+}
+
+.heroMetricGrid,
+.cockpitGrid,
+.orbGrid,
+.timelineGrid,
+.matrixGrid,
+.safetyRail,
+.systemsGrid,
+.blockedDeckGrid,
+.diagnosticGrid {
+  display: grid;
+  gap: 10px;
+}
+
+.heroMetricGrid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr));
+}
+
+.cockpitGrid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 14px;
+}
+
+.missionPreview {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 260px;
+  border: 1px solid var(--shell-edge);
+  border-radius: var(--shell-control-radius);
+  background: var(--shell-surface);
+}
+
+.missionOrbOuter {
+  display: grid;
+  place-items: center;
+  width: 164px;
+  height: 164px;
+  border-radius: 999px;
+  background: conic-gradient(var(--shell-accent) 72%, var(--shell-edge) 0);
+}
+
+.missionOrbInner {
+  display: grid;
+  place-items: center;
+  width: 118px;
+  height: 118px;
+  border: 1px solid var(--shell-edge);
+  border-radius: 999px;
+  color: var(--shell-ink);
+  background: var(--shell-sunken);
+  font-size: 28px;
+  font-weight: 900;
+}
+
+.missionLabel {
+  margin: 0;
+  color: var(--shell-ink);
+  font-weight: 900;
+}
+
+.missionDetail {
+  margin: 0;
+  max-width: 260px;
+  text-align: center;
+  color: var(--shell-muted);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.metricCard,
+.orbCard,
+.timelineStep,
+.matrixCell,
+.systemCard {
+  border: 1px solid var(--shell-edge);
+  border-radius: var(--shell-control-radius);
+  padding: 12px;
+  background: var(--shell-surface-raised);
+}
+
+.metricLabel {
+  display: block;
+  color: var(--shell-muted);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.metricValue {
+  display: block;
+  margin-top: 4px;
+  color: var(--shell-ink);
+  font-size: 20px;
+  line-height: 1.2;
+}
+
+.metricDetail {
+  display: block;
+  margin-top: 4px;
+  color: var(--shell-muted);
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.markerPill {
+  border: 1px solid var(--shell-edge);
+  border-radius: 999px;
+  padding: 7px 10px;
+  color: var(--shell-ink);
+  background: var(--shell-surface-raised);
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.glassPanel,
+.wideGlassPanel,
+.workspaceCorePanel,
+.summaryPanel,
+.diagnosticPanel {
+  min-width: 0;
+  border: 1px solid var(--shell-edge);
+  border-radius: var(--shell-radius);
+  padding: 16px;
+  background: var(--shell-surface);
+}
+
+.workspaceCorePanel {
+  background: var(--shell-surface);
+}
+
+.summaryPanel {
+  border-color: var(--shell-edge);
+}
+
+.diagnosticPanel {
+  border-color: var(--shell-edge);
+}
+
+.panelHeader,
+.workspaceCoreHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.eyebrow {
+  margin: 0 0 5px;
+  color: var(--shell-accent);
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+.sectionTitle {
+  margin: 0;
+  color: var(--shell-ink);
+  font-size: 22px;
+  line-height: 1.2;
+  letter-spacing: 0;
+}
+
+.bodyText {
+  margin: 0;
+  color: var(--shell-muted);
+  font-size: 14px;
+  line-height: 1.58;
+}
+
+.mutedText {
+  margin: 8px 0 0;
+  color: var(--shell-muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.commandGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 142px), 1fr));
+  gap: 10px;
+}
+
+.commandCard,
+.selectedCommandCard {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  min-height: 118px;
+  border: 1px solid var(--shell-control-edge);
+  border-radius: var(--shell-control-radius);
+  padding: 12px;
+  text-align: left;
+  color: var(--shell-accent);
+  background: var(--shell-surface-raised);
+  cursor: pointer;
+}
+
+.selectedCommandCard {
+  border-color: var(--shell-active-edge);
+  background: var(--shell-active);
+}
+
+.commandIcon {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--shell-edge);
+  border-radius: 999px;
+  color: var(--shell-ink);
+  background: var(--shell-surface-raised);
+  font-weight: 900;
+}
+
+.commandLabel {
+  color: var(--shell-ink);
+  font-size: 15px;
+  font-weight: 900;
+}
+
+.commandState {
+  color: var(--shell-muted);
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.activeSurfacePanel {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  border: 1px solid var(--shell-edge);
+  border-radius: var(--shell-radius);
+  padding: 10px;
+  color: var(--shell-success);
+  background: var(--shell-surface);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.surfaceStatusDot {
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  background: var(--shell-success);
+}
+
+.orbGrid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr));
+  gap: 12px;
+}
+
+.orbCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  text-align: center;
+  border-color: var(--shell-edge);
+  background: var(--shell-surface-raised);
+}
+
+.orbRing {
+  --orb-accent: var(--shell-accent);
+  --orb-progress: 0%;
+  display: grid;
+  place-items: center;
+  width: 92px;
+  height: 92px;
+  border-radius: 999px;
+  background: conic-gradient(var(--orb-accent) var(--orb-progress), var(--shell-edge) 0);
+}
+
+.orbCore {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border: 1px solid var(--shell-edge);
+  border-radius: 999px;
+  color: var(--shell-ink);
+  background: var(--shell-sunken);
+  font-size: 15px;
+  font-weight: 900;
+}
+
+.orbLabel,
+.orbState,
+.orbNeed {
+  margin: 0;
+}
+
+.orbLabel {
+  color: var(--shell-ink);
+  font-size: 14px;
+  font-weight: 900;
+}
+
+.orbState {
+  color: var(--shell-muted);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.orbNeed {
+  color: var(--shell-muted);
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.timelineGrid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+}
+
+.timelineStep {
+  position: relative;
+  min-height: 150px;
+  border-color: var(--shell-edge);
+  background: var(--shell-surface-raised);
+}
+
+.timelineIndex {
+  color: var(--shell-accent);
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.timelineLine {
+  height: 2px;
+  margin: 9px 0;
+  background: var(--shell-accent);
+}
+
+.timelineTitle {
+  margin: 0;
+  color: var(--shell-ink);
+  font-size: 16px;
+  line-height: 1.25;
+}
+
+.timelineStatus {
+  margin: 6px 0 0;
+  color: var(--shell-muted);
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.briefList {
+  display: grid;
+  gap: 10px;
+}
+
+.briefRow {
+  display: grid;
+  grid-template-columns: 110px minmax(0, 1fr);
+  gap: 10px;
+  border-top: 1px solid var(--shell-edge);
+  padding-top: 10px;
+}
+
+.briefLabel {
+  color: var(--shell-accent);
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.briefValue {
+  color: var(--shell-ink);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.orbitShell {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.orbitCard {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-height: 82px;
+  border: 1px solid var(--shell-edge);
+  border-radius: var(--shell-control-radius);
+  padding: 10px;
+  color: var(--shell-ink);
+  background: var(--shell-surface-raised);
+}
+
+.orbitNumber,
+.matrixSignal,
+.systemTier {
+  color: var(--shell-ink);
+  font-size: 11px;
+  font-weight: 900;
+}
+
+.matrixGrid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 130px), 1fr));
+}
+
+.matrixCell {
+  border-color: var(--shell-edge);
+  color: var(--shell-ink);
+  background: var(--shell-surface-raised);
+}
+
+.matrixSignal {
+  display: block;
+  margin-bottom: 5px;
+  color: var(--shell-warning);
+}
+
+.safetyRail {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 165px), 1fr));
+}
+
+.safetyRailCard {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  border: 1px solid color-mix(in srgb, var(--shell-warning) 44%, var(--shell-edge));
+  border-radius: var(--shell-control-radius);
+  padding: 12px;
+  color: var(--shell-warning);
+  background: color-mix(in srgb, var(--shell-warning) 8%, var(--shell-surface));
+}
+
+.railDot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--shell-warning);
+}
+
+.systemsGrid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+}
+
+.systemCard {
+  border-color: var(--shell-edge);
+  color: var(--shell-ink);
+  background: var(--shell-surface-raised);
+}
+
+.systemTier {
+  display: block;
+  margin-bottom: 6px;
+}
+
+.systemStatus {
+  margin: 6px 0 0;
+  color: var(--shell-muted);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.blockedDeckGrid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr));
+}
+
+.blockedCommandButton {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  min-height: 128px;
+  border: 1px solid color-mix(in srgb, var(--shell-danger) 44%, var(--shell-edge));
+  border-radius: var(--shell-control-radius);
+  padding: 12px;
+  text-align: left;
+  color: var(--shell-danger);
+  background: color-mix(in srgb, var(--shell-danger) 8%, var(--shell-surface));
+  opacity: 1;
+}
+
+.drawerPanel {
+  border: 1px solid var(--shell-edge);
+  border-radius: var(--shell-radius);
+  padding: 14px;
+  color: var(--shell-ink);
+  background: var(--shell-surface);
+}
+
+.drawerSummary {
+  color: var(--shell-ink);
+  font-size: 16px;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.contractGrid {
+  margin-top: 12px;
+}
+
+.contractChip {
+  border: 1px solid var(--shell-edge);
+  border-radius: 999px;
+  padding: 7px 10px;
+  color: var(--shell-muted);
+  background: var(--shell-surface-raised);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.diagnosticGrid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+}
+
+.diagnosticLink {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  border: 1px solid var(--shell-control-edge);
+  border-radius: var(--shell-control-radius);
+  padding: 10px;
+  color: var(--shell-ink);
+  background: var(--shell-surface);
+  text-decoration: none;
+  font-size: 12px;
+}

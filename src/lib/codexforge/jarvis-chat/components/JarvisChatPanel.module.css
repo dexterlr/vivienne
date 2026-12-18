@@ -1,0 +1,1176 @@
+.panel {
+  --chat-surface: var(--shell-surface);
+  --chat-raised: var(--shell-surface-raised);
+  --chat-edge: var(--shell-edge);
+  --chat-ink: var(--shell-ink);
+  --chat-muted: var(--shell-muted);
+  --chat-accent: var(--shell-accent);
+  color-scheme: dark;
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+  padding: clamp(12px, 1.6vw, 20px);
+  border: 1px solid var(--chat-edge);
+  border-radius: var(--shell-radius);
+  background: var(--chat-surface);
+  color: var(--chat-ink);
+}
+
+.panelHeader,
+.sidebarHeader,
+.lifecycleHeader,
+.sectionHeader,
+.composerFooter {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.panelHeader,
+.lifecycleHeader {
+  align-items: center;
+}
+
+.eyebrow {
+  margin: 0;
+  color: var(--shell-muted);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.panelTitle,
+.sectionTitle,
+.visuallyCompactTitle {
+  margin: 0;
+  color: var(--chat-ink);
+  font-weight: 720;
+  line-height: 1.25;
+}
+
+.panelTitle {
+  font-size: clamp(1.16rem, 2vw, 1.42rem);
+  letter-spacing: -0.024em;
+}
+
+.sectionTitle {
+  font-size: 1.03rem;
+  letter-spacing: -0.015em;
+}
+
+.visuallyCompactTitle {
+  font-size: 0.86rem;
+}
+
+.boundaryNote,
+.lifecycleExplanation,
+.emptyText,
+.fieldHelp,
+.advancedBody > p,
+.approvalCard p,
+.stopCard p,
+.recoveryCard p,
+.deleteForm p {
+  margin: 0;
+  color: var(--chat-muted);
+  line-height: 1.55;
+}
+
+.boundaryStrip,
+.transcriptSection,
+.actionSection,
+.composer,
+.manageSection,
+.advancedDetails,
+.sidebar,
+.handoffReview,
+.handoffHistory,
+.embeddedCreator {
+  min-width: 0;
+  border: 1px solid var(--chat-edge);
+  border-radius: 14px;
+  background: var(--chat-raised);
+}
+
+.boundaryStrip {
+  display: grid;
+  gap: 0;
+  padding: 11px 13px;
+  scroll-margin-top: 16px;
+}
+
+.boundarySummary {
+  color: var(--shell-ink);
+  font-size: 0.8rem;
+  font-weight: 800;
+  line-height: 1.45;
+  cursor: pointer;
+}
+
+.boundaryBody {
+  display: grid;
+  gap: 11px;
+  padding-top: 12px;
+}
+
+.boundaryGrid,
+.advancedGrid {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+}
+
+.boundaryGrid {
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+}
+
+.boundaryGrid > div,
+.advancedGrid > div {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  padding: 9px 10px;
+  border-radius: 11px;
+  background: var(--shell-sunken);
+}
+
+.boundaryGrid dt,
+.advancedGrid dt {
+  color: var(--shell-muted);
+  font-size: 0.68rem;
+  font-weight: 800;
+}
+
+.boundaryGrid dd,
+.advancedGrid dd {
+  min-width: 0;
+  margin: 0;
+  color: var(--shell-ink);
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.boundaryNote,
+.fieldHelp {
+  font-size: 0.78rem;
+}
+
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(220px, 0.7fr) minmax(0, 2.3fr);
+  gap: 14px;
+  align-items: start;
+  min-width: 0;
+}
+
+.sidebar {
+  position: sticky;
+  top: 12px;
+  background: var(--shell-sunken);
+}
+
+.historyDetails > summary {
+  min-height: 44px;
+  padding: 12px;
+  color: var(--shell-ink);
+  font-size: 0.9rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.historyCount {
+  margin-inline-start: 5px;
+  color: var(--shell-muted);
+  font-size: 0.75rem;
+}
+
+.historyBody {
+  display: grid;
+  gap: 10px;
+  padding: 0 12px 12px;
+}
+
+.sidebarHeader {
+  justify-content: flex-end;
+}
+
+.historyList,
+.auditList {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.historyList {
+  max-height: min(44vh, 440px);
+  overflow-y: auto;
+  padding: 4px;
+  margin: -4px;
+  scrollbar-gutter: stable;
+}
+
+.historySearch {
+  display: grid;
+  gap: 6px;
+}
+
+.historySearch label {
+  color: var(--shell-ink);
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.historySearchStatus {
+  margin: 0;
+  color: var(--shell-muted);
+  font-size: 0.7rem;
+}
+
+.historyButton {
+  display: grid;
+  gap: 5px;
+  width: 100%;
+  min-width: 0;
+  padding: 11px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: var(--shell-surface);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.historyButton[aria-current="page"] {
+  border-color: var(--shell-active-edge);
+  background: var(--shell-active);
+  box-shadow: inset 2px 0 var(--chat-accent);
+}
+
+.historyTitle,
+.historyPreview,
+.historyMeta {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.historyTitle {
+  color: var(--shell-ink);
+  font-size: 0.86rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.historyPreview {
+  color: var(--shell-muted);
+  font-size: 0.76rem;
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.historyMeta {
+  color: var(--shell-muted);
+  font-size: 0.68rem;
+  white-space: nowrap;
+}
+
+.chatColumn {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+
+.transcriptSection,
+.actionSection,
+.composer,
+.manageSection {
+  display: grid;
+  gap: 12px;
+  padding: 15px;
+  scroll-margin-top: 16px;
+}
+
+.transcriptSection,
+.composer {
+  gap: 12px;
+  padding: clamp(12px, 1.25vw, 18px);
+}
+
+.composer {
+  border-color: var(--shell-edge);
+  transition: border-color 140ms ease;
+}
+
+.composer:focus-within {
+  border-color: var(--shell-active-edge);
+}
+
+.transcriptHeader {
+  display: grid;
+  min-width: 0;
+  gap: 6px;
+  scroll-margin-top: 16px;
+}
+
+.transcriptHeader .sectionTitle {
+  overflow-wrap: anywhere;
+}
+
+.transcriptHeader .sectionTitle:focus,
+.errorNotice:focus {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+
+.stateBadge {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  padding: 6px 9px;
+  border: 1px solid var(--shell-control-edge);
+  border-radius: 999px;
+  background: var(--shell-active);
+  color: var(--shell-success);
+  font-size: 0.7rem;
+  font-weight: 800;
+}
+
+.stateBadge[data-state="awaiting_approval"],
+.stateBadge[data-state="approved"] {
+  border-style: dashed;
+  border-color: var(--shell-warning);
+  background: var(--shell-active);
+  color: var(--shell-warning);
+}
+
+.stateBadge[data-state="failed"],
+.stateBadge[data-state="rejected"],
+.stateBadge[data-state="stopped"] {
+  border-inline-start-width: 4px;
+  border-color: var(--shell-danger);
+  border-style: dashed;
+  background: var(--shell-active);
+  color: var(--shell-danger);
+}
+
+.stateBadge[data-state="executing"],
+.stateBadge[data-state="binding"],
+.stateBadge[data-state="stopping"] {
+  border-style: dotted;
+  background: var(--shell-active);
+  border-color: var(--shell-control-edge);
+  color: var(--shell-ink);
+}
+
+.transcript {
+  display: grid;
+  gap: 17px;
+  min-height: 72px;
+  max-height: clamp(176px, 45vh, 550px);
+  overflow-y: auto;
+  padding: 4px;
+  scrollbar-gutter: stable;
+}
+
+.turnGroup {
+  display: grid;
+  gap: 9px;
+}
+
+.message {
+  display: grid;
+  gap: 8px;
+  max-width: min(88%, 760px);
+  padding: 12px 14px;
+  border: 1px solid var(--chat-edge);
+  border-radius: 15px;
+}
+
+.message header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  color: var(--shell-ink);
+  font-size: 0.78rem;
+}
+
+.message time {
+  color: var(--shell-muted);
+  font-size: 0.66rem;
+}
+
+.message p {
+  margin: 0;
+  color: var(--chat-ink);
+  font-size: var(--shell-text-size);
+  line-height: 1.65;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.messageAction {
+  width: fit-content;
+  min-height: 44px;
+  padding: 7px 10px;
+  border: 1px solid var(--shell-control-edge);
+  border-radius: 9px;
+  background: var(--shell-sunken);
+  color: var(--shell-ink);
+  font: inherit;
+  font-size: 0.72rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.messageAction:disabled {
+  cursor: not-allowed;
+  opacity: 0.58;
+}
+
+.messageActions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.messageActionStatus {
+  color: var(--shell-muted);
+  font-size: 0.7rem;
+  line-height: 1.4;
+}
+
+.contextProvenance {
+  width: fit-content;
+  padding: 4px 7px;
+  border: 1px solid var(--shell-edge);
+  border-radius: 999px;
+  color: var(--shell-muted);
+  font-size: 0.68rem;
+  line-height: 1.35;
+}
+
+.answerProvenance {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--chat-edge);
+  border-radius: 10px;
+  background: var(--chat-raised);
+  color: var(--chat-muted);
+  font-size: var(--shell-meta-size, 0.875rem);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.answerProvenance > strong {
+  color: var(--chat-ink);
+}
+
+.answerProvenance .provenanceReason,
+.answerGuidance p {
+  color: var(--chat-muted);
+  font-size: inherit;
+  line-height: inherit;
+}
+
+.teacherUsage {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin: 2px 0 0;
+}
+
+.teacherUsage > div {
+  display: flex;
+  flex-wrap: wrap;
+  min-width: 0;
+  column-gap: 5px;
+}
+
+.teacherUsage dd {
+  margin: 0;
+  color: var(--chat-ink);
+}
+
+.answerGuidance > summary {
+  min-height: var(--shell-target-size, 44px);
+  padding: 10px 0;
+  color: var(--chat-accent);
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.answerGuidance > summary:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.userMessage {
+  justify-self: end;
+  border-color: var(--shell-active-edge);
+  background: var(--shell-active);
+  border-bottom-right-radius: 5px;
+}
+
+.assistantMessage {
+  justify-self: start;
+  background: var(--chat-raised);
+  border-bottom-left-radius: 5px;
+}
+
+.pendingMessage,
+.welcomeCard {
+  display: grid;
+  gap: 6px;
+  max-width: 720px;
+  padding: 13px 15px;
+  border: 1px solid var(--shell-edge);
+  border-radius: 12px;
+  color: var(--chat-muted);
+  background: var(--shell-sunken);
+  line-height: 1.55;
+}
+
+.welcomeCard p {
+  margin: 0;
+}
+
+.draftStarters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.approvalCard,
+.stopCard,
+.recoveryCard,
+.manageForm,
+.deleteForm,
+.handoffReview,
+.handoffHistory {
+  display: grid;
+  gap: 11px;
+  padding: 13px;
+  border: 1px solid var(--shell-edge);
+  border-radius: 13px;
+  background: var(--shell-surface);
+}
+
+.handoffReview,
+.handoffHistory,
+.embeddedCreator {
+  display: grid;
+  gap: 13px;
+  padding: 15px;
+  grid-column: 1 / -1;
+  scroll-margin-top: 16px;
+}
+
+.handoffBoundaryCopy,
+.handoffSource p,
+.handoffSource small {
+  margin: 0;
+  color: var(--shell-muted);
+  line-height: 1.55;
+}
+
+.handoffSource {
+  display: grid;
+  gap: 7px;
+  margin: 0;
+  padding: 12px 14px;
+  border-left: 3px solid var(--shell-active-edge);
+  background: var(--shell-active);
+}
+
+.handoffSource p {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.handoffEnvelope,
+.handoffProvenance {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+}
+
+.handoffEnvelope > div,
+.handoffProvenance > div {
+  min-width: 0;
+  padding: 9px 10px;
+  border-radius: 10px;
+  background: var(--shell-sunken);
+}
+
+.handoffEnvelope dt,
+.handoffProvenance dt {
+  color: var(--shell-muted);
+  font-size: 0.68rem;
+  font-weight: 800;
+}
+
+.handoffEnvelope dd,
+.handoffProvenance dd {
+  margin: 4px 0 0;
+  color: var(--shell-ink);
+  font-size: 0.76rem;
+  overflow-wrap: anywhere;
+}
+
+.handoffForm,
+.handoffField {
+  display: grid;
+  gap: 8px;
+}
+
+.handoffForm fieldset {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 12px;
+  border: 1px solid var(--shell-edge);
+  border-radius: 11px;
+}
+
+.handoffForm legend,
+.handoffField > label {
+  color: var(--shell-ink);
+  font-size: 0.82rem;
+  font-weight: 800;
+}
+
+.handoffForm fieldset label,
+.handoffAcknowledgement {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  color: var(--shell-ink);
+  line-height: 1.45;
+}
+
+.handoffList {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.handoffList li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px;
+  border-radius: 11px;
+  background: var(--shell-surface);
+}
+
+.handoffList li > div {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.handoffList span,
+.handoffList small {
+  color: var(--shell-muted);
+  overflow-wrap: anywhere;
+}
+
+.approvalCard {
+  border-color: var(--shell-control-edge);
+  background: var(--shell-surface-raised);
+}
+
+.requestDetails {
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--shell-edge);
+  border-radius: 11px;
+  background: var(--shell-surface-raised);
+}
+
+.requestDetails summary {
+  color: var(--shell-warning);
+  font-size: 0.8rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.requestDetailsBody {
+  display: grid;
+  gap: 9px;
+  min-width: 0;
+  padding-top: 10px;
+}
+
+.requestDetailsBody p {
+  margin: 0;
+  color: var(--shell-ink);
+  font-size: 0.76rem;
+  line-height: 1.5;
+}
+
+.requestPreview {
+  max-height: 240px;
+  overflow: auto;
+  margin: 0;
+  padding: 11px;
+  border-radius: 9px;
+  background: var(--shell-sunken);
+  color: var(--shell-ink);
+  font: 0.75rem/1.55 "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.requestIdentity {
+  overflow-wrap: anywhere;
+}
+
+.stopCard,
+.deleteForm {
+  border-color: var(--shell-danger);
+}
+
+.recoveryCard {
+  border-color: var(--shell-control-edge);
+}
+
+.buttonRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.primaryButton,
+.secondaryButton,
+.dangerButton,
+.textButton {
+  min-height: var(--shell-target-size);
+  padding: 9px 13px;
+  border: 1px solid var(--shell-control-edge);
+  border-radius: var(--shell-control-radius);
+  background: var(--shell-active);
+  color: var(--shell-ink);
+  font: inherit;
+  font-size: var(--shell-text-size);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.primaryButton {
+  border-color: var(--chat-accent);
+  background: var(--chat-accent);
+  color: var(--shell-accent-ink);
+}
+
+.primaryButton:not(:disabled):hover {
+  background: var(--shell-accent-hover);
+}
+
+.secondaryButton {
+  border-color: var(--shell-control-edge);
+  background: var(--chat-raised);
+}
+
+.dangerButton {
+  border-color: var(--shell-danger);
+  background: var(--shell-active);
+}
+
+.textButton {
+  min-height: 34px;
+  padding: 6px 9px;
+  border-color: transparent;
+  background: transparent;
+  color: var(--shell-accent);
+}
+
+.primaryButton:disabled,
+.secondaryButton:disabled,
+.dangerButton:disabled,
+.textButton:disabled,
+.input:disabled,
+.select:disabled,
+.textarea:disabled {
+  cursor: not-allowed;
+  opacity: 0.58;
+}
+
+.primaryButton:not(:disabled):hover,
+.secondaryButton:not(:disabled):hover,
+.dangerButton:not(:disabled):hover,
+.textButton:not(:disabled):hover,
+.historyButton:not(:disabled):hover,
+.messageAction:not(:disabled):hover {
+  border-color: var(--shell-active-edge);
+}
+
+.disabledReason,
+.errorNotice,
+.successNotice,
+.busyNotice {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 11px;
+  font-size: 0.78rem;
+  line-height: 1.5;
+}
+
+.noticeRegion:empty {
+  margin-top: -12px;
+}
+
+.busyNotice {
+  border: 1px solid var(--shell-edge);
+  border-inline-start: 3px dotted var(--shell-control-edge);
+  background: var(--shell-surface-raised);
+  color: var(--shell-ink);
+}
+
+.disabledReason {
+  border-left: 3px solid var(--shell-warning);
+  background: var(--shell-active);
+  color: var(--shell-warning);
+}
+
+.errorNotice {
+  display: flex;
+  gap: 8px 14px;
+  align-items: center;
+  flex-wrap: wrap;
+  border: 1px solid var(--shell-danger);
+  border-inline-start-width: 4px;
+  background: var(--shell-active);
+  color: var(--shell-danger);
+}
+
+.successNotice {
+  border: 1px solid var(--shell-edge);
+  background: var(--shell-surface-raised);
+  color: var(--shell-success);
+}
+
+.composerLabel,
+.contextRow label,
+.manageForm label,
+.deleteForm label {
+  color: var(--shell-ink);
+  font-size: 0.82rem;
+  font-weight: 800;
+}
+
+.contextRow {
+  display: grid;
+  grid-template-columns: auto minmax(220px, 1fr);
+  align-items: center;
+  gap: 8px 12px;
+}
+
+.contextRow .fieldHelp {
+  grid-column: 1 / -1;
+}
+
+.localChoice {
+  min-width: 0;
+}
+
+.localChoiceLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: var(--shell-target-size, 44px);
+  color: var(--chat-ink);
+  font-size: var(--shell-text-size);
+  font-weight: 650;
+  line-height: 1.45;
+  cursor: pointer;
+}
+
+.localChoiceLabel input {
+  flex: 0 0 auto;
+  inline-size: 19px;
+  block-size: 19px;
+  margin: 0;
+  accent-color: var(--chat-accent);
+}
+
+.localChoiceLabel:has(input:disabled) {
+  color: var(--chat-muted);
+  cursor: not-allowed;
+}
+
+.localChoiceLabel input:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+.input,
+.select,
+.textarea {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  border: 1px solid var(--shell-control-edge);
+  border-radius: var(--shell-control-radius);
+  background: var(--shell-sunken);
+  color: var(--chat-ink);
+  font: inherit;
+}
+
+.input,
+.select {
+  min-height: 44px;
+  padding: 9px 11px;
+}
+
+.textarea {
+  min-height: 92px;
+  padding: 12px;
+  line-height: 1.55;
+  resize: vertical;
+  scroll-margin-top: 16px;
+}
+
+.textarea::placeholder,
+.input::placeholder {
+  color: var(--shell-muted);
+}
+
+.composerFooter {
+  align-items: center;
+}
+
+.advancedDetails {
+  padding: 13px 15px;
+  scroll-margin-top: 16px;
+}
+
+.advancedDetails summary {
+  color: var(--shell-ink);
+  font-size: 0.84rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.advancedBody {
+  display: grid;
+  gap: 12px;
+  padding-top: 13px;
+}
+
+.advancedGrid {
+  grid-template-columns: repeat(3, minmax(130px, 1fr));
+}
+
+.auditList li {
+  display: grid;
+  gap: 4px;
+  padding: 10px;
+  border-radius: 10px;
+  background: var(--shell-surface);
+  color: var(--shell-muted);
+  font-size: 0.76rem;
+  line-height: 1.45;
+}
+
+.auditList strong {
+  color: var(--shell-ink);
+}
+
+.auditList small {
+  color: var(--shell-muted);
+  overflow-wrap: anywhere;
+}
+
+.primaryButton:focus-visible,
+.panel:focus-visible,
+.secondaryButton:focus-visible,
+.dangerButton:focus-visible,
+.textButton:focus-visible,
+.historyButton:focus-visible,
+.input:focus-visible,
+.select:focus-visible,
+.textarea:focus-visible,
+.historyDetails > summary:focus-visible,
+.transcript:focus-visible,
+.requestPreview:focus-visible,
+.advancedDetails summary:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+.messageAction:focus-visible,
+.handoffForm input:focus-visible,
+.handoffForm select:focus-visible,
+.handoffForm textarea:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+.boundarySummary:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+.requestDetails summary:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+@media (max-width: 1120px) {
+  .boundaryGrid {
+    grid-template-columns: repeat(3, minmax(120px, 1fr));
+  }
+
+  .workspace {
+    grid-template-columns: minmax(200px, 0.7fr) minmax(0, 2fr);
+  }
+}
+
+@media (max-width: 820px) {
+  .workspace {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    position: static;
+  }
+
+  .historyList {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .advancedGrid {
+    grid-template-columns: repeat(2, minmax(120px, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .panel {
+    padding: 13px;
+    border-radius: 14px;
+  }
+
+  .boundaryGrid,
+  .historyList,
+  .advancedGrid,
+  .handoffEnvelope,
+  .handoffProvenance {
+    grid-template-columns: 1fr;
+  }
+
+  .message {
+    max-width: 96%;
+  }
+
+  .contextRow {
+    grid-template-columns: 1fr;
+  }
+
+  .contextRow .fieldHelp {
+    grid-column: auto;
+  }
+
+  .input,
+  .select,
+  .textarea {
+    font-size: max(1em, 16px);
+    touch-action: manipulation;
+  }
+
+  .composerFooter {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .composerFooter > button {
+    width: 100%;
+  }
+
+  .handoffList li {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .handoffList button {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .composer,
+  .primaryButton,
+  .secondaryButton,
+  .dangerButton,
+  .textButton,
+  .historyButton {
+    transition: none;
+  }
+}
+.memorySuggestions {
+  display: grid;
+  gap: 0.55rem;
+  padding: 0.8rem 1rem;
+  border: 1px solid var(--shell-control-edge);
+  border-radius: 12px;
+}
+
+.memorySuggestion {
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--shell-edge);
+  overflow-wrap: anywhere;
+}
+
+.memorySuggestion small {
+  color: var(--shell-muted);
+}
+
+.memorySuggestion p {
+  margin: 0.3rem 0;
+}
+
+.workReminder {
+  border-inline-start: 3px solid var(--shell-active-edge);
+  padding: 0.25rem 0.85rem;
+  overflow-wrap: anywhere;
+}
+
+.workReminder h4,
+.workReminder p {
+  margin: 0 0 0.35rem;
+}
+
+.workReminder ul {
+  padding-inline-start: 1.2rem;
+  margin: 0;
+}
+
+.workReminder li + li,
+.workReminder > div + div {
+  margin-top: 0.45rem;
+}
+
+.workReminder small {
+  display: block;
+}

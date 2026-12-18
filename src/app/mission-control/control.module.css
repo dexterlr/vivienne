@@ -1,0 +1,71 @@
+.page {
+  --ink:#f6f4fc;
+  --dim:#bdb9c9;
+  --line:#36333f;
+  --accent:#c1a9ff;
+  width:min(100%, 80rem);
+  margin:0 auto;
+  padding:clamp(1rem,3vw,3rem) clamp(.75rem,2vw,2rem) 4rem;
+  color:var(--ink);
+  line-height:1.55;
+  overflow-wrap:anywhere;
+  font-size:1rem;
+}
+.page *, .page { box-sizing:border-box; min-width:0; }
+.page :is(h1,h2,p,dd,dl){margin:0}
+.page h1 { font-size:clamp(2rem,4vw,3.25rem);line-height:1.13;letter-spacing:-.045em;margin:.7rem 0 .4rem; }
+.page h2 { font-size:1.18rem;letter-spacing:-.02em; }
+.page :is(p,small,dt){color:var(--dim)}
+.page :is(small,dt){font-size:.88rem}
+.page :is(a,summary){color:var(--accent);text-decoration:none;font-weight:550;cursor:pointer}
+.page :is(a,summary):hover{text-decoration:underline;text-underline-offset:.25em}
+.page :is(a,button,summary):focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+.page button { cursor:pointer;font:inherit;font-size:.94rem;font-weight:600;color:var(--ink);background:#24232a;border:1px solid #565260;border-radius:.65rem;padding:.55rem .95rem;min-height:44px }
+.page button.primary{color:#170e2a;background:var(--accent);border-color:transparent}
+.page button:disabled{opacity:.65;cursor:wait}
+.page button:not(:disabled):hover{border-color:#eadfff}
+.top,.row,.actions,.linkRow{display:flex;gap:.75rem;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.top{margin-bottom:1.5rem}
+.next{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.5rem;justify-content:space-between;margin-bottom:1rem;padding:clamp(1rem,2vw,1.6rem);border:1px solid #655587;border-radius:1.05rem;background:linear-gradient(110deg,#2a223e,#1a1822 75%)}
+.next>div{flex:1 1 24rem}
+.next h2{font-size:clamp(1.2rem,2vw,1.5rem);margin:.2rem 0}
+.next .tag{text-transform:uppercase;letter-spacing:.13em;font-weight:650;font-size:.76rem}
+.page .next a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;gap:.7rem;padding:.7rem 1.1rem;background:var(--accent);color:#170e2a;border-radius:2rem;font-weight:650}
+.page .next a:hover{background:#d1bfff;text-decoration:none}
+.item[id]{scroll-margin-top:6rem}
+.item:target{border-color:var(--accent)}
+.home{font-size:.94rem}
+.refresh{display:grid;justify-items:end;gap:.45rem;max-width:24rem}
+.metrics,.grid,.stack{display:grid;gap:1rem;align-items:start}
+.metrics{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:1rem;align-items:stretch}
+.metrics a,.card{padding:clamp(1rem,2vw,1.45rem);background:#18181c;border:1px solid var(--line);border-radius:1.05rem}
+.metrics a{display:flex;flex-direction:column;justify-content:space-between;gap:.4rem;background:linear-gradient(130deg,#262230,#1a191f)}
+.metrics a:hover{border-color:var(--accent);text-decoration:none}
+.metrics strong{font-size:clamp(1.4rem,2.25vw,2rem);letter-spacing:-.035em;color:var(--ink)}
+.metrics span{color:#e3dcef;font-size:.95rem}
+.grid{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
+.card{display:grid;gap:.85rem;scroll-margin-top:6rem}
+.item,.page details{background:#101014;padding:1rem;border-radius:.75rem;border:1px solid var(--line)}
+.item>*+*,.page details>*+*{margin-top:.7rem}
+.item details{background:#1a1920}
+.tag{color:var(--accent);font-size:.9rem;font-weight:600}
+.output{white-space:pre-wrap;color:var(--ink)}
+.actions{justify-content:flex-start;gap:.6rem}
+.linkRow{border-top:1px solid var(--line);padding-top:.85rem}
+.linkRow small{font-weight:400}
+.empty{background:#131317;border-radius:.7rem;padding:.95rem}
+.gauges{display:grid;grid-template-columns:1fr 2fr;gap:.85rem 1rem;font-variant-numeric:tabular-nums}
+.gauges>div:nth-child(n+3){border-top:1px solid var(--line);padding-top:.75rem}
+.gauges dd{font-weight:650;font-size:1.2rem}
+.gauges dd span{white-space:nowrap}
+@media(max-width:850px){
+ .grid{grid-template-columns:1fr}
+ .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .refresh{justify-items:start}
+}
+@media(max-width:520px){
+ .metrics,.grid,.stack{gap:.65rem}
+ .metrics a,.card{padding:.9rem}
+ .item,.page details{padding:.8rem}
+ .page button{min-height:46px}
+}
